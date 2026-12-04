@@ -1,537 +1,327 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-88371949-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-88371949-1');
-</script>
-	<!-- Required meta tags -->
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link rel="icon" href="img/favicon.png" type="image/png">
-	<title>Jibin's Portfolio</title>
-	<!-- Bootstrap CSS -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-	<link rel="stylesheet" href="vendors/linericon/style.css">
-	<link rel="stylesheet" href="css/font-awesome.min.css">
-	<link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-	<link rel="stylesheet" href="css/magnific-popup.css">
-	<link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-	<!-- main css -->
-	<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jibin Mathews — Platform Engineering</title>
+  <meta name="description" content="Jibin Mathews builds Kubernetes platforms, multi-cloud infrastructure and AI infrastructure at staff scope. Cloud Platform at Postman.">
+  <meta property="og:title" content="Jibin Mathews — Platform Engineering">
+  <meta property="og:description" content="Kubernetes platforms, multi-cloud infrastructure and AI infrastructure, built as paved roads for hundreds of engineers.">
+  <meta name="theme-color" content="#07090f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-	<!--================ Start Header Area =================-->
-	<header class="header_area">
-		<div class="main_menu">
-			<nav class="navbar navbar-expand-lg navbar-light">
-				<div class="container">
-					<!-- Brand and toggle get grouped for better mobile display -->
-					<!-- <a class="navbar-brand logo_h" href="index.html"><img src="img/logo.png" alt=""></a> -->
-					<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-					 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-						<span class="icon-bar"></span>
-					</button>
-					<!-- Collect the nav links, forms, and other content for toggling -->
-					<div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-						<ul class="nav navbar-nav menu_nav justify-content-end">
-							<li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
-							<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-							<li class="nav-item"><a class="nav-link" href="#expertise">Expertise</a></li>
-              <li class="nav-item"><a class="nav-link" href="projects.html">Portfolio</a></li>
-              <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
-							<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-						</ul>
-					</div>
-				</div>
-			</nav>
-		</div>
-	</header>
-	<!--================ End Header Area =================-->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#hex-mark"/></svg>
+      <span>jibin<span class="dim">.mathews</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-	<!--================ Start Home Banner Area =================-->
-	<section class="home_banner_area">
-		<div class="banner_inner">
-			<div class="container">
-				<div class="row">
-					<div class="col-lg-7">
-						<div class="banner_content">
-							<h3 class="text-uppercase">Hello</h3>
-							<h1 class="text-uppercase">I am Jibin Mathews</h1>
-							<h5 class="text-uppercase">A Software Engineer</h5>
-							<div class="d-flex align-items-center" id="hire-me">
-								<a class="primary_btn" href="https://in.linkedin.com/in/jibinmathews7"><span>Hire Me</span></a>
-								<!-- <a class="primary_btn tr-bg" href="#"><span>Get CV</span></a> -->
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-5">
-						<div class="home_right_img">
-							<img class="" src="img/banner/home-right.png" alt="">
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Home Banner Area =================-->
-
-	<!--================ Start About Us Area =================-->
-	<section class="about_area section_gap" id="about">
-		<div class="container">
-			<div class="row justify-content-start align-items-center">
-				<div class="col-lg-5">
-					<div class="about_img">
-						<img class="" src="img/about-us.png" alt="">
-					</div>
-				</div>
-
-				<div class="offset-lg-1 col-lg-5">
-					<div class="main_title text-left">
-						<h2>About Me ? </h2>
-						<p>
-              I am what people call an adventurer. Be it in technology, food or new places, there is nothing I'll ignore. <br />
-              Feeling hungry? Let's catch up in a cafe of your choice. <br />
-              Like F.R.I.E.N.D.S? Let's get a cup of coffee. <br />
-              Have some interesting travel plans? Count me in. <br />
-              Got some interesting problem (tech or otherwise)? Let me help<br />
-						</p>
-						<a class="primary_btn" href="https://drive.google.com/file/d/1J6sDUTfVpiyfFFFPyqoT7AaUhDpEDz8-/view?usp=sharing" id="hire-me-2"><span>Download CV</span></a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End About Us Area =================-->
-
-	<!--================ Srart Brand Area =================-->
-	<section class="brand_area section_gap_bottom" id="contact">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-6 col-md-6 col-sm-6">
-					<div class="row">
-						<div class="col-lg-6 col-md-6 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/postman.logo.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/blockcluster.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/rentomojo.png" alt="">
-								</div>
-							</div>
-						</div>
-						<div class="col-lg-6 col-md-6 col-sm-6">
-							<div class="single-brand-item d-table">
-								<div class="d-table-cell text-center">
-									<img src="img/brands/scribbler.png" alt="">
-								</div>
-							</div>
-						</div>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas id="mesh" aria-hidden="true"></canvas>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> status: <b>Running</b> · Cloud Platform @ Postman</p>
+          <h1>I build the platform<br><span class="grad">other engineers ship on.</span></h1>
+          <p class="lede">
+            Platform engineer with staff-level scope. I design and run the Kubernetes and multi-cloud foundation behind Postman:
+            about 30 EKS clusters across AWS, Azure and GCP, a deployment abstraction used by every service team,
+            and the private AI infrastructure behind Agent Mode.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#work">See the work</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
           </div>
-          <div class="client-info" style="background: none;">
-              <div class="d-flex mb-50">
-                <span class="lage"><script>document.write(new Date().getFullYear() - 2017);</script> </span>
-                <span class="smll">Years Experience Working</span>
-              </div>
-              </div>
-				</div>
-				<div class="offset-lg-2 col-lg-4 col-md-6">
-			
-            <div class="client-info-2">
-            <div class="call-now d-flex" style="padding-top: 0">
-              
-                <div>
-                  <span class="fa fa-envelope"></span>
-                </div>
-                <div class="ml-15">
-                  <p>Mail me</p>
-                  <h3>hello@ jibinmathews.in</h3>
-                </div>
-              </div>
-						<div class="call-now d-flex">
-							<div>
-								<span class="fa fa-phone"></span>
-							</div>
-							<div class="ml-15">
-								<p>call me now</p>
-								<h3>(+91)-8877-07-3355</h3>
-							</div>
-            </div>
-            </div>
-          
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Brand Area =================-->
+          <dl class="stats">
+            <div><dt>EKS clusters</dt><dd data-count="30">~30</dd></div>
+            <div><dt>Clouds</dt><dd data-count="3">3</dd></div>
+            <div><dt>Argo CD control planes</dt><dd data-count="5">5</dd></div>
+            <div><dt>Years at Postman</dt><dd>7.5</dd></div>
+          </dl>
+        </div>
 
-	<!--================ Start Features Area =================-->
-	<section class="features_area" id="expertise">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-8 text-center">
-					<div class="main_title">
-						<h2>Expertise</h2>
-						<p>
-              I can accomplish the work in some interesting ways. Quickly too. Well...I innovate beyond <br /><i>g++ sort_function_again.cpp </i>
-						</p>
-					</div>
-				</div>
-			</div>
-			<div class="row feature_inner">
-				<div class="col-lg-4 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s1.png" alt="">
-						<h4>Backend Development</h4>
-						<p>NodeJS, Go Lang : Language is not a barrier</p>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s2.png" alt="">
-						<h4>Infrastructure Management</h4>
-						<p>AWS, DO, GCP, Kubernetes, Serverless</p>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="feature_item">
-						<img src="img/services/s3.png" alt="">
-						<h4>Tools</h4>
-						<p>New Relic, Sumo Logic, ELK Stack, Graphna</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================ End Features Area =================-->
+        <div class="terminal" role="img" aria-label="A terminal describing Jibin as a Kubernetes resource">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/platform — zsh</span></div>
+          <pre class="term-body"><code id="term"></code><span class="caret"></span></pre>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#scope" aria-label="Scroll to content"><span></span></a>
+    </section>
 
-	<!--================Start Portfolio Area =================-->
-	<section class="portfolio_area" id="portfolio">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="main_title text-left">
-						<h2>Projects </h2>
-					</div>
-				</div>
-			</div>
-			<div class="filters portfolio-filter">
-				<ul>
-					<li class="active" data-filter="*">All</li>
-					<li data-filter=".project">Projects</li>
-					<li data-filter=".blog"> Blogs</li>
-					<li data-filter=".workshop">Workshops</li>
-				</ul>
-			</div>
-	
-			<div class="filters-content">
-				<div class="row portfolio-grid justify-content-center">
-					<div class="col-lg-4 col-md-6 all workshop">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-                <a href="workshops.html">
-                    <img class="img-fluid w-100" src="img/portfolio/Android-basics.jpg" alt="">
-                </a>
-							</div>
-							<div class="short_info">
-								<h4><a href="workshops.html">Android Basics</a></h4>
-								<p>Workshop taken at IIT(ISM) Dhanbad</p>
-							</div>
-						</div>
+    <!-- ============ STAFF SCOPE ============ -->
+    <section class="section" id="scope">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ kubectl describe role/staff</p>
+          <h2>Operating at staff scope</h2>
+          <p class="sec-lede">The title on the door has changed over the years. What I do day to day has settled into four things.</p>
+        </header>
+
+        <div class="pillars">
+          <article class="pillar reveal">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg></div>
+            <h3>Set technical direction</h3>
+            <p>I write the RFCs that change how the organisation ships. These include <em>Deploying changes reliably and securely</em>, a move from in-place to blue/green Kubernetes upgrades, a networking rationalisation, and the original VPC and private-cloud design.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 16M15.5 7.5 13 16M9 6h6"/></svg></div>
+            <h3>Lead cross-org programmes</h3>
+            <p>I was the directly responsible owner for Agent Mode's infrastructure for four straight quarters, through to launch in customer private clouds. Before that I ran the multi-year move from the legacy stack to Kubernetes, ending with the old stack switched off.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 16l4-4 3 3 5-6"/><path d="M15 9h3v3"/></svg></div>
+            <h3>Multiply other engineers</h3>
+            <p>I build paved roads instead of handling one-off requests: self-serve charts, around 60 how-to guides, onboarding runbooks, and AI agents that take on recurring ops work. I also wrote the team's system design interview guide.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>Raise the reliability bar</h3>
+            <p>I turn incidents into durable mechanisms: zero-downtime credential rotation, versioned secrets, alerting that reaches the right on-call engineer, and weekly on-call write-ups that show recurring patterns before they cause outages.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section alt" id="work">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ kubectl get workloads --sort-by=impact</p>
+          <h2>Selected work</h2>
+          <p class="sec-lede">Each project follows the same arc: a hard problem, a pattern others can reuse, and a platform left better than I found it.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="k8s">Kubernetes</button>
+          <button class="chip" data-filter="ai">AI infra</button>
+          <button class="chip" data-filter="cloud">Multi-cloud</button>
+          <button class="chip" data-filter="sec">Security</button>
+        </div>
+
+        <div class="cards" id="cards">
+          <article class="card feature reveal" data-tags="ai cloud">
+            <div class="card-top"><span class="tag ai">AI infra</span><span class="tag">DRI · 4 quarters</span></div>
+            <h3>Private AI infrastructure for Agent Mode</h3>
+            <p>I owned the infrastructure that let Postman's AI agent run inside customers' own clouds without model traffic ever touching the public internet.</p>
+            <ul>
+              <li>Private connectivity to Azure OpenAI, and to Vertex AI over Private Service Connect, chosen through an HA VPN vs interconnect cost analysis</li>
+              <li>Dedicated AI gateway clusters, Bedrock guardrails managed with Crossplane, SageMaker, and LLM tracing with Langfuse</li>
+              <li>Shipped Agent Mode into customer private clouds on Azure</li>
+            </ul>
+            <div class="stack">Azure OpenAI · Vertex AI · Bedrock · Crossplane · PSC</div>
+          </article>
+
+          <article class="card reveal" data-tags="k8s">
+            <div class="card-top"><span class="tag k8s">Kubernetes</span><span class="tag">Programme lead</span></div>
+            <h3>Legacy stack → Kubernetes platform</h3>
+            <p>I led the migration of core services, including billing, search and user data, onto the new EKS platform. Cutovers followed a zero-downtime DNS playbook I wrote, and the programme ended by switching the legacy stack off.</p>
+            <div class="stack">EKS · Argo CD · Terragrunt · DNS</div>
+          </article>
+
+          <article class="card reveal" data-tags="k8s">
+            <div class="card-top"><span class="tag k8s">Kubernetes</span><span class="tag">Paved road</span></div>
+            <h3>Parcels: deployment as a product</h3>
+            <p>Parcels lets service teams describe their service in simple YAML and have it rendered to Helm and Argo CD. Around 89 production service groups run on it. I built charts for IAM, Lambda, SQS with DLQs, DocumentDB, ElastiCache and alarms, plus Flyway migrations and Crossplane composites.</p>
+            <div class="stack">Helm · Argo CD · Crossplane · Flyway</div>
+          </article>
+
+          <article class="card reveal" data-tags="cloud">
+            <div class="card-top"><span class="tag cloud">Multi-cloud</span></div>
+            <h3>Customer private-cloud foundation</h3>
+            <p>I built more than 30 Azure and GCP Terraform modules, plus private link and VPN from Azure to AWS, bring-your-own-key encryption, workload identity, and a permission model that works across all three clouds.</p>
+            <div class="stack">Terraform · Azure · GCP · AKS · BYOK</div>
+          </article>
+
+          <article class="card reveal" data-tags="sec">
+            <div class="card-top"><span class="tag sec">Security</span><span class="tag">Incident → mechanism</span></div>
+            <h3>Zero-downtime secrets & rotation</h3>
+            <p>After a credential-exposure incident, I designed dual basic-auth credentials so secrets rotate with no downtime, and wrote the staging and production runbooks. Since then I've built versioned Vault secrets through an External Secrets Operator version resolver with hot reload.</p>
+            <div class="stack">Vault · ESO · OIDC CI · Runbooks</div>
+          </article>
+
+          <article class="card reveal" data-tags="sec cloud">
+            <div class="card-top"><span class="tag sec">Go</span></div>
+            <h3>Secrets gateway for sovereign clouds</h3>
+            <p>I wrote a Go service with an Azure Key Vault backend. It fetches secrets with workload identity, rotates credentials with compare-and-swap, and discovers Entra and JWKS endpoints for AKS in sovereign clouds.</p>
+            <div class="stack">Go · Key Vault · Entra ID · AKS</div>
+          </article>
+
+          <article class="card reveal" data-tags="k8s">
+            <div class="card-top"><span class="tag k8s">Reliability</span></div>
+            <h3>Post-migration hardening</h3>
+            <p>I scaled the Argo CD controllers, added NodeLocal DNS and CoreDNS alerting, put KEDA autoscaling on every app, added alerts for HPAs stuck at max, connected every VPC through Transit Gateway, and routed Kafka alarms to incident tooling.</p>
+            <div class="stack">KEDA · CoreDNS · TGW · MSK</div>
+          </article>
+
+          <article class="card feature reveal" data-tags="ai">
+            <div class="card-top"><span class="tag ai">AI-native ops</span></div>
+            <h3>Agents that do the platform's toil</h3>
+            <p>I build Claude Code skills and multi-agent workflows that take on recurring operations work:</p>
+            <ul>
+              <li>Shift-handoff reports that pull from chat, tickets, git and incidents, with each finding checked</li>
+              <li>A design "challenger" agent that tests proposals against past incidents</li>
+              <li>An architect → planner → builder → documentarian agent system, plus automation for infrastructure-as-code PRs and secret references</li>
+            </ul>
+            <div class="stack">Claude Code · MCP · Agents · Knowledge graphs</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORM EXPLORER ============ -->
+    <section class="section" id="platform">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ kubectl explain platform --recursive</p>
+          <h2>The platform, layer by layer</h2>
+          <p class="sec-lede">Changes flow down from shared modules to running services. Select a layer to see what lives there and what I've built in it.</p>
+        </header>
+
+        <div class="explorer reveal">
+          <ol class="layers" id="layers" role="tablist" aria-label="Platform layers"></ol>
+          <div class="layer-detail" id="layer-detail" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOW ============ -->
+    <section class="section alt" id="now">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ kubectl rollout status deploy/now</p>
+          <h2>What I'm rolling out now</h2>
+        </header>
+        <div class="now-grid">
+          <div class="now reveal"><span class="bar"><i style="--p:.35"></i></span><h3>Blue/green cluster upgrades</h3><p>Replacing in-place EKS upgrades with blue/green clusters, including a plan for migrating Crossplane state.</p></div>
+          <div class="now reveal"><span class="bar"><i style="--p:.6"></i></span><h3>Versioned secrets</h3><p>Versioned Vault secrets resolved by ESO, being piloted with Temporal.</p></div>
+          <div class="now reveal"><span class="bar"><i style="--p:.2"></i></span><h3>Temporal Nexus & Kafka</h3><p>Connecting Temporal workflows across teams with Nexus, and improving the Kafka platform.</p></div>
+          <div class="now reveal"><span class="bar"><i style="--p:.5"></i></span><h3>Private edge</h3><p>Moving web entry onto the platform over PrivateLink, plus private data-platform connectivity.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ git log --oneline career</p>
+          <h2>Journey</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="when">2022 — now</span>
+            <div><h3>Engineering Manager, Cloud Platform <small>Postman</small></h3>
+            <p>I lead a six-person platform team and stay hands-on. I own the cloud9 Kubernetes platform, multi-cloud private-cloud delivery, and Agent Mode's AI infrastructure.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2021 — 2022</span>
+            <div><h3>Technical Lead, Server Foundation <small>Postman</small></h3>
+            <p>I built shared infrastructure for service teams. This included <a href="https://blog.postman.com/matrix-postman-internal-tool-microservices/" target="_blank" rel="noopener">Matrix</a>, Postman's internal tool for developing against microservices, which shortened lead time for changes.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2020 — 2021</span>
+            <div><h3>Technical Lead, API Development Platform <small>Postman</small></h3>
+            <p>I split the API platform service out of the monolith, added response caching, and kept user flows healthy under heavy load. p90 response time fell from about 600ms to about 90ms.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2019 — 2020</span>
+            <div><h3>Software Engineer, Cloud Service <small>Postman</small></h3>
+            <p>I restructured flows and database access in the main monolith, making it about 30% faster, and maintained the public Postman API service.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2018 — 2019</span>
+            <div><h3>Senior Software Engineer <small>Blockcluster</small></h3>
+            <p>I ran a hybrid cloud across AWS, Azure, DigitalOcean and on-prem, automated Hyperledger Fabric deployments, and wrote a Go agent for enterprise licensing and remote diagnostics.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2016 — 2019</span>
+            <div><h3>Software Engineer → DevOps Consultant <small>RentoMojo</small></h3>
+            <p>I moved services onto Kubernetes, built log pipelines (ELK, Sumo Logic), and made the case for microservices in a 2017 talk.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="when">2017</span>
+            <div><h3>B.Tech (Hons), ECE, minor in CSE <small>IIT (ISM) Dhanbad</small></h3></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ VOICES ============ -->
+    <section class="section alt" id="voices">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="kicker">$ kubectl get events --field-selector type=Recommendation</p>
+          <h2>From people I've worked with</h2>
+        </header>
+        <div class="quotes">
+          <figure class="quote reveal">
+            <blockquote>“Jibin's inclination towards the cloud infrastructure problems and their tendency to solve 0-1 problems with lightning fast speed has been instrumental in building and scaling various internal products at Postman.”</blockquote>
+            <figcaption><b>Shubham Bhargav</b> · managed Jibin at Postman</figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote>“Jibin played a pivotal role in pioneering the restructuring of our monolithic system into a microservices architecture.”</blockquote>
+            <figcaption><b>Dushyant Chillale</b> · Director of Engineering, managed Jibin at Postman</figcaption>
+          </figure>
+          <figure class="quote reveal">
+            <blockquote>“One of the few people I know who prepares a short but optimised plan for solving problems and starts a rapid execution for the same.”</blockquote>
+            <figcaption><b>Ketan Patil</b> · CTO at CoverSure, managed Jibin at RentoMojo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <div class="contact-card reveal">
+          <p class="kicker">$ kubectl port-forward svc/jibin 443</p>
+          <h2>Let's build something that scales.</h2>
+          <p>I'm happy to talk about platform engineering, Kubernetes at scale, multi-cloud architecture, or putting AI to work in infrastructure.</p>
+          <div class="cta-row center">
+            <a class="btn primary" href="mailto:jibinmathews7@gmail.com">jibinmathews7@gmail.com</a>
           </div>
-          <div class="col-lg-4 col-md-6 all blog">
-              <div class="portfolio_box">
-                <div class="single_portfolio">
-                  
-                  <a href="https://blog.hellojs.org/web-development-how-to-start-in-2017-b2357febe8ba">
-                    <img class="img-fluid w-100" src="https://cdn-images-1.medium.com/max/2000/1*PNATyAREKSIR-v8AmWoq8w.png" alt="">
-                  </a>
-                </div>
-                <div class="short_info">
-                  <h4><a href="https://blog.hellojs.org/web-development-how-to-start-in-2017-b2357febe8ba">Web Development - How to get started in 2017</a></h4>
-                  <p>Blog @ HelloJS</p>
-                </div>
-              </div>
-            </div>
-					<div class="col-lg-4 col-md-6 all project">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								
-                <a href="medical-assistant.html">
-                  <img class="img-fluid w-100" src="img/portfolio/medical-assistant-web.jpg" alt="">
-								</a>
-							</div>
-							<div class="short_info">
-								<h4><a href="medical-assistant.html">Medical Assistant</a></h4>
-								<p>Android Application</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-lg-4 col-md-6 all project">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-								
-                  <a href="music-player.html">
-                      <img class="img-fluid w-100" src="img/portfolio/music-player-no-border.png" alt="">
-                    </a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">Music Player</a></h4>
-								<p>Electron Application</p>
-							</div>
-						</div>
-          </div>
-          
-              
-          <div class="col-lg-4 col-md-6 all workshop">
-              <div class="portfolio_box">
-                  <div class="single_portfolio">
-                      <a href="blog.html">
-                        <img class="img-fluid w-100" src="img/portfolio/Android-advanced.jpg" alt="">
-                      </a>
-                  </div>
-                <div class="short_info">
-                  <h4><a href="blog.html">Android Advanced</a></h4>
-                  <p>By Cyberlabs</p>
-                </div>
-              </div>
-            </div>
-					<div class="col-lg-4 col-md-6 all project">
-						<div class="portfolio_box">
-							<div class="single_portfolio">
-                  <a href="foodkart.html">
-                    <img class="img-fluid w-100" src="img/portfolio/foodkart1.gif" alt="">
-                  </a>
-							</div>
-							<div class="short_info">
-								<h4><a href="portfolio-details.html">FoodKart</a></h4>
-								<p>Android Application</p>
-							</div>
-						</div>
-          </div>
-          <div class="col-lg-4 col-md-6  all project">
-              <div class="portfolio_box">
-                  <div class="single_portfolio">
-                      <a href="projects.html">
-                        <img class="img-fluid w-100" src="img/portfolio/more-projects.png" alt="">
-                      </a>
-                  </div>
-                <div class="short_info">
-                  <h4><a href="projects.html" target="_blank">More Projects</a></h4>
-                  <p>More daring projects</p>
-                </div>
-              </div>
-            </div>
-            
-          <div class="col-lg-4 col-md-6 all blog">
-              <div class="portfolio_box">
-                <div class="single_portfolio">
-                  
-                  <a href="https://medium.com/coinmonks/so-what-is-a-blockchain-by-a-full-stack-developer-416a2ea3428f">
-                    <img class="img-fluid w-100" src="https://cdn-images-1.medium.com/max/1200/1*mYBfoiLmftLVjWkORY93DQ.jpeg" alt="">
-                  </a>
-                </div>
-                <div class="short_info">
-                  <h4><a href="https://medium.com/coinmonks/so-what-is-a-blockchain-by-a-full-stack-developer-416a2ea3428f">So what is a blockchain? By a “Full stack developer”</a></h4>
-                  <p>Blog @ Coinmonks</p>
-                </div>
-              </div>
-            </div>
-					<div class="col-lg-4 col-md-6 all workshop">
-              <div class="portfolio_box">
-                  <div class="single_portfolio">
-                      <a href="blog.html">
-                        <img class="img-fluid w-100" src="img/portfolio/Android-basics2.jpg" alt="">
-                      </a>
-                  </div>
-                <div class="short_info">
-                  <h4><a href="blog.html">Android Workshop</a></h4>
-                  <p>By Hackfest 2017</p>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4 col-md-6 all blog">
-              <div class="portfolio_box">
-                  <div class="single_portfolio">
-                      <a href="blog.html">
-                        <img class="img-fluid w-100" src="img/portfolio/more-blogs.png" alt="">
-                      </a>
-                  </div>
-                <div class="short_info">
-                  <h4><a href="blog.html">More Blogs</a></h4>
-                  <p>More figments of my imagination</p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="col-lg-4 col-md-6 all workshop">
-                <div class="portfolio_box">
-                    <div class="single_portfolio">
-                        <a href="blog.html">
-                          <img class="img-fluid w-100" src="img/portfolio/git.jpg" alt="">
-                        </a>
-                    </div>
-                  <div class="short_info">
-                    <h4><a href="blog.html">Git Workshop</a></h4>
-                    <p>By Cyberlabs</p>
-                  </div>
-                </div>
-              </div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!--================End Portfolio Area =================-->
+          <ul class="socials">
+            <li><a href="https://in.linkedin.com/in/jibinmathews7" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/jazzyarchitects" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://medium.com/@jibinmathews7" target="_blank" rel="noopener">Medium</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-	<!--================ Start Testimonial Area =================-->
-	<div class="testimonial_area section_gap_bottom" style="padding-bottom: 0px;">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-8 text-center">
-					<div class="main_title" style="margin-bottom: 25px;">
-						<h2>Colleagues say about me</h2>
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="testi_slider owl-carousel">
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4" style="line-height: 1.5">
-                    <img src="https://media.licdn.com/dms/image/C5103AQHofR8AVNoMpA/profile-displayphoto-shrink_100_100/0?e=1559174400&v=beta&t=ScvUmrhiCEtucjYQwrhtd4mPc1dDEh-OM4cNwcLvJ4A" alt="">
-                    <small><b>Sr. Product Manager</b><br /></small>Zivame<br /><br />
-                    <small>Managed me directly at Scribbler</small>
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Roehit  Reddy Kamana</h4>
-									<p>I worked together with Jibin for a brief period of two months, during which he contributed on app development for our startup. Along with his expertise in known technologies, he learnt new technologies and implemented them successfully in a short time. His attention to detail, along with his thoughts on the product helped us immensely. He gelled very well with us owing to his friendly nature. I know he will do well at whatever he sets his heart and mind on, wishing you all the best Jibin</p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4" style="line-height: 1.5">
-                    <img src="https://media.licdn.com/dms/image/C4D03AQFAEI0MmSVXQg/profile-displayphoto-shrink_100_100/0?e=1559174400&v=beta&t=4c19RuyoY76zSisacA040J9LAggETB05-jHmkutzSfA" alt="">
-                    <small><b>V.P. Engineering</b><br /></small>Valuefy<br /><br />
-                    <small>Managed me directly at Rentomojo</small>
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Ketan Patil</h4>
-									<p>I had pleasure to work with Jibin at Rentomojo. He is focused, goal oriented and fast learner. Jibin is one of the few people I know who prepares a short but optimised plan for solving problems and starts a rapid execution for the same to give fast results. He has a rare ability to genuinely connect with other people which makes the experience of working with him a great pleasure. I have no doubt that his has bright future in technology.</p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        			<div class="testi_item">
-        				<div class="row">
-        					<div class="col-lg-4" style="line-height: 1.5">
-                    <img src="https://media.licdn.com/dms/image/C5103AQE9k6rxEkvi9g/profile-displayphoto-shrink_100_100/0?e=1559174400&v=beta&t=s2vozFeVUoxPV9Lf-c2Py4vgAF_SMlX4efgaed3OHeQ" alt="">
-                    <small><b>Full Stack Engineer</b><br /></small>Please.com<br /><br />
-                    <small>Worked with me in the same group</small>
-        					</div>
-        					<div class="col-lg-8">
-        						<div class="testi_text">
-        							<h4>Jaydeep Solanki</h4>
-									<p>Even before Jibin was hired in Rentomojo he had a very good figure among others with whom he had completed his internship the previous year. He is someone whom you would call a perfectionist. Be it any task from building complete modules or doing infrastructure upgrades, he took complete ownership of his work. Jibin scaled a lot while working on some critical projects and never hesitated to work long hours if need be. Jibin’s fantastic instincts made him an amazing partner and I'm happy I got the chance to work with him.</p>
-        						</div>
-        					</div>
-        				</div>
-        			</div>
-        		
-        		</div>
-			</div>
-		</div>
-	</div>
-	<!--================ End Testimonial Area =================-->
+  <footer class="foot">
+    <p>© <span id="year"></span> Jibin Mathews · Handwritten in plain HTML, CSS & JS · Bengaluru, India</p>
+  </footer>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hex-mark" viewBox="0 0 32 32">
+      <path d="M16 2 28 9v14l-12 7L4 23V9z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+      <path d="M16 9v3.6M16 19.4V23M10 12.5l3.1 1.8M18.9 17.7l3.1 1.8M22 12.5l-3.1 1.8M13.1 17.7 10 19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
 
-
-	<!--================Footer Area =================-->
-	<footer class="footer_area">
-		<div class="container">
-			<div class="row justify-content-center">
-				<div class="col-lg-12">
-					<div class="footer_top flex-column">
-						<div class="footer_logo">
-							<a href="#">
-							</a>
-							<h4>Follow Me</h4>
-            </div>          
-          </div>
-          <div class="col-lg-12" style="text-align: center; margin-top: 40px; margin-bottom: 50px;">
-              <div class="LI-profile-badge"  data-version="v1" data-size="large" data-locale="en_US" data-type="vertical" data-theme="light" data-vanity="jibinmathews7"><a class="LI-simple-link" href='https://in.linkedin.com/in/jibinmathews7?trk=profile-badge'>Jibin Mathews</a></div>
-          </div>
-          <div class="col-md-12">
-          <div class="footer_social">
-              <a href="mailto:jibinmathews7@gmail.com"><i class="fa fa-envelope"></i></a>
-            <a href="https://www.facebook.com/jibin.mathews7"><i class="fa fa-facebook"></i></a>
-            <a href="https://in.linkedin.com/in/jibinmathews7"><i class="fa fa-linkedin"></i></a>
-            <a href="https://angel.co/jibin-mathews"><i class="fa fa-angellist"></i></a>
-            <a href="https://api.whatsapp.com/send?phone=918877073355"><i class="fa fa-whatsapp"></i></a>
-            <a href="https://www.instagram.com/jibinmathews7"><i class="fa fa-instagram"></i></a>
-            <a href="skype:jibinmathews7?add"><i class="fa fa-skype"></i></a>
-            <a href="https://medium.com/@jibinmathews7"><i class="fa fa-medium"></i></a>
-            <a href="https://stackoverflow.com/users/3788083/jibin-mathews"><i class="fa fa-stack-overflow"></i></a>
-            <a href="https://github.com/jazzyarchitects"><i class="fa fa-github"></i></a>
-          </div>
-				</div>
-			</div>
-			<div class="row footer_bottom justify-content-center">
-				<p class="col-lg-12 col-sm-12 footer-text">
-					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		</div>
-	</footer>
-	<!--================End Footer Area =================-->
-
-	<!-- Optional JavaScript -->
-	<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-	<script src="js/jquery-3.2.1.min.js"></script>
-	<script src="js/popper.js"></script>
-	<script src="js/bootstrap.min.js"></script>
-	<script src="js/stellar.js"></script>
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="vendors/nice-select/js/jquery.nice-select.min.js"></script>
-	<script src="vendors/isotope/imagesloaded.pkgd.min.js"></script>
-	<script src="vendors/isotope/isotope-min.js"></script>
-	<script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-	<script src="js/jquery.ajaxchimp.min.js"></script>
-  <script src="js/theme.js"></script>
-	<script type="text/javascript" src="https://platform.linkedin.com/badges/js/profile.js" async defer></script>
-	
-	<script>
-		if (window.location && window.location.search && window.location.search.includes('hire=false')) {
-			document.getElementById("hire-me").innerHTML = "";
-			document.getElementById("hire-me-2").innerHTML = "";
-			document.getElementById("navbarSupportedContent").innerHTML = "";
-		}
-	</script>
+  <script src="app.js"></script>
 </body>
-
 </html>

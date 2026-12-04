@@ -1,0 +1,240 @@
+// Shared portfolio content used by every design option.
+// Whichever design is chosen, this is the single place to edit copy.
+window.PORTFOLIO = {
+  name: "Jibin Mathews",
+  role: "Platform Engineering · Cloud Platform @ Postman",
+  location: "Bengaluru, India",
+  headline: "I build the platform other engineers ship on.",
+  summary:
+    "Platform engineer with staff-level scope. I design and run the Kubernetes and multi-cloud foundation behind Postman: about 30 EKS clusters across AWS, Azure and GCP, a deployment abstraction used by every service team, and the private AI infrastructure behind Agent Mode.",
+  stats: [
+    { k: "EKS clusters", v: "~30" },
+    { k: "Clouds", v: "3" },
+    { k: "Argo CD control planes", v: "5" },
+    { k: "Years at Postman", v: "7.5" },
+  ],
+  pillars: [
+    {
+      t: "Set technical direction",
+      d: "I write the RFCs that change how the organisation ships: deploying changes reliably and securely, blue/green Kubernetes upgrades, a networking rationalisation, and the original VPC and private-cloud design.",
+    },
+    {
+      t: "Lead cross-org programmes",
+      d: "Directly responsible owner for Agent Mode's AI infrastructure for four quarters, through to launch in customer private clouds. Before that, I led the multi-year move from the legacy stack to Kubernetes.",
+    },
+    {
+      t: "Multiply other engineers",
+      d: "I build paved roads instead of handling one-off requests: self-serve charts, around 60 how-to guides, onboarding runbooks, and AI agents that take on recurring ops work.",
+    },
+    {
+      t: "Raise the reliability bar",
+      d: "I turn incidents into lasting fixes: zero-downtime credential rotation, versioned secrets, alerts that reach the right on-call engineer, and weekly on-call reviews.",
+    },
+  ],
+  work: [
+    {
+      id: "agent-mode",
+      t: "Private AI infrastructure for Agent Mode",
+      tags: ["ai", "cloud"],
+      role: "DRI · 4 quarters",
+      d: "Owned the infrastructure that lets Postman's AI agent run inside customers' own clouds, with model traffic kept off the public internet.",
+      pts: [
+        "Private connectivity to Azure OpenAI, and to Vertex AI over Private Service Connect",
+        "Dedicated AI gateway clusters, Bedrock guardrails through Crossplane, LLM tracing",
+        "Shipped Agent Mode into customer private clouds on Azure",
+      ],
+      stack: ["Azure OpenAI", "Vertex AI", "Bedrock", "Crossplane", "PSC"],
+    },
+    {
+      id: "migration",
+      t: "Legacy stack → Kubernetes platform",
+      tags: ["k8s"],
+      role: "Programme lead",
+      d: "Migrated core services (billing, search, user data) onto the EKS platform with a zero-downtime DNS playbook, then switched the legacy stack off.",
+      pts: [
+        "Zero-downtime DNS cutover playbook",
+        "Service-by-service migration plan",
+        "Legacy decommission",
+      ],
+      stack: ["EKS", "Argo CD", "Terragrunt", "DNS"],
+    },
+    {
+      id: "parcels",
+      t: "Parcels: deployment as a product",
+      tags: ["k8s"],
+      role: "Paved road",
+      d: "Service teams write simple YAML, which is rendered to Helm and Argo CD. About 89 production service groups deploy this way.",
+      pts: [
+        "Charts for IAM, Lambda, SQS/DLQ, DocumentDB, ElastiCache, alarms",
+        "Flyway migrations for MongoDB & Postgres",
+        "Crossplane composites",
+      ],
+      stack: ["Helm", "Argo CD", "Crossplane", "Flyway"],
+    },
+    {
+      id: "ppc",
+      t: "Customer private-cloud foundation",
+      tags: ["cloud"],
+      role: "Architect",
+      d: "More than 30 Azure and GCP Terraform modules, private link and VPN from Azure to AWS, bring-your-own-key encryption, workload identity, and a permission model that spans clouds.",
+      pts: [
+        "30+ Azure & GCP modules",
+        "Cross-cloud private connectivity",
+        "BYOK on Azure and GCP",
+      ],
+      stack: ["Terraform", "Azure", "GCP", "AKS", "BYOK"],
+    },
+    {
+      id: "secrets",
+      t: "Zero-downtime secrets & rotation",
+      tags: ["sec"],
+      role: "Incident → mechanism",
+      d: "After a credential-exposure incident, designed dual credentials for zero-downtime rotation, then versioned Vault secrets delivered through an ESO version resolver with hot reload.",
+      pts: [
+        "Dual basic-auth rotation pattern",
+        "Stage & prod rotation runbooks",
+        "CI moved to OIDC",
+      ],
+      stack: ["Vault", "ESO", "OIDC", "Runbooks"],
+    },
+    {
+      id: "gateway",
+      t: "Secrets gateway for sovereign clouds",
+      tags: ["sec", "cloud"],
+      role: "Go",
+      d: "A Go service with an Azure Key Vault backend. It fetches secrets with workload identity, rotates them with compare-and-swap, and discovers Entra and JWKS endpoints for AKS in sovereign clouds.",
+      pts: [
+        "Key Vault backend",
+        "Compare-and-swap rotation",
+        "Sovereign-cloud discovery",
+      ],
+      stack: ["Go", "Key Vault", "Entra ID", "AKS"],
+    },
+    {
+      id: "hardening",
+      t: "Post-migration hardening",
+      tags: ["k8s"],
+      role: "Reliability",
+      d: "Scaled the Argo CD controllers, added NodeLocal DNS and CoreDNS alerts, KEDA autoscaling on every app, and HPA-at-max alerts. Connected every VPC through Transit Gateway and routed Kafka alarms to incident tooling.",
+      pts: [
+        "Argo CD controller scaling",
+        "KEDA everywhere",
+        "Transit Gateway for all VPCs",
+      ],
+      stack: ["KEDA", "CoreDNS", "TGW", "MSK"],
+    },
+    {
+      id: "agents",
+      t: "Agents that do the platform's toil",
+      tags: ["ai"],
+      role: "AI-native ops",
+      d: "Claude Code skills and multi-agent workflows for recurring ops work: verified shift handoffs, a design challenger agent that checks proposals against past incidents, and an architect → planner → builder agent system.",
+      pts: [
+        "Shift-handoff reports, with each finding verified",
+        "Design challenger agent",
+        "IaC PR & secret-ref automation",
+      ],
+      stack: ["Claude Code", "MCP", "Agents", "Knowledge graphs"],
+    },
+  ],
+  now: [
+    {
+      t: "Blue/green cluster upgrades",
+      d: "Replacing in-place EKS upgrades with blue/green clusters, including a Crossplane migration plan.",
+      stage: "Proposal",
+      p: 0.2,
+    },
+    {
+      t: "Versioned secrets",
+      d: "Versioned Vault secrets resolved by ESO, being piloted with Temporal.",
+      stage: "Piloting",
+      p: 0.6,
+    },
+    {
+      t: "Temporal Nexus & Kafka",
+      d: "Connecting Temporal workflows across teams with Nexus, and improving the Kafka platform.",
+      stage: "Starting",
+      p: 0.15,
+    },
+    {
+      t: "Private edge",
+      d: "Moving web entry onto the platform over PrivateLink.",
+      stage: "In flight",
+      p: 0.5,
+    },
+  ],
+  journey: [
+    {
+      when: "2022 — now",
+      t: "Engineering Manager, Cloud Platform",
+      org: "Postman",
+      d: "Lead a six-person platform team and stay hands-on: the cloud9 Kubernetes platform, multi-cloud private-cloud delivery, and Agent Mode's AI infrastructure.",
+    },
+    {
+      when: "2021 — 2022",
+      t: "Technical Lead, Server Foundation",
+      org: "Postman",
+      d: "Built shared infrastructure for service teams, including Matrix, Postman's internal tool for working with microservices.",
+      link: "https://blog.postman.com/matrix-postman-internal-tool-microservices/",
+    },
+    {
+      when: "2020 — 2021",
+      t: "Technical Lead, API Development Platform",
+      org: "Postman",
+      d: "Split the service out of the monolith and added response caching. p90 latency fell from about 600ms to about 90ms.",
+    },
+    {
+      when: "2019 — 2020",
+      t: "Software Engineer, Cloud Service",
+      org: "Postman",
+      d: "Made the main monolith about 30% faster and maintained the public Postman API service.",
+    },
+    {
+      when: "2018 — 2019",
+      t: "Senior Software Engineer",
+      org: "Blockcluster",
+      d: "Ran a hybrid cloud across AWS, Azure, DigitalOcean and on-prem, automated Hyperledger Fabric deployments, and wrote a Go agent for licensing and remote diagnostics.",
+    },
+    {
+      when: "2016 — 2019",
+      t: "Software Engineer → DevOps Consultant",
+      org: "RentoMojo",
+      d: "Moved services onto Kubernetes, built ELK and Sumo Logic pipelines, and made the case for microservices in a 2017 talk.",
+    },
+    {
+      when: "2017",
+      t: "B.Tech (Hons), ECE, minor in CSE",
+      org: "IIT (ISM) Dhanbad",
+      d: "",
+    },
+  ],
+  quotes: [
+    {
+      q: "Jibin's inclination towards the cloud infrastructure problems and their tendency to solve 0-1 problems with lightning fast speed has been instrumental in building and scaling various internal products at Postman.",
+      who: "Shubham Bhargav",
+      ctx: "managed Jibin at Postman",
+    },
+    {
+      q: "Jibin played a pivotal role in pioneering the restructuring of our monolithic system into a microservices architecture.",
+      who: "Dushyant Chillale",
+      ctx: "Director of Engineering, managed Jibin at Postman",
+    },
+    {
+      q: "One of the few people I know who prepares a short but optimised plan for solving problems and starts a rapid execution for the same.",
+      who: "Ketan Patil",
+      ctx: "CTO at CoverSure, managed Jibin at RentoMojo",
+    },
+  ],
+  links: {
+    email: "jibinmathews7@gmail.com",
+    linkedin: "https://in.linkedin.com/in/jibinmathews7",
+    github: "https://github.com/jazzyarchitects",
+    medium: "https://medium.com/@jibinmathews7",
+  },
+  tagNames: {
+    ai: "AI infra",
+    k8s: "Kubernetes",
+    cloud: "Multi-cloud",
+    sec: "Security",
+  },
+};
