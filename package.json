@@ -1,67 +1,13 @@
 {
   "name": "portfolio",
-  "version": "1.0.0",
-  "description": "My Portfolio website",
-  "main": "server.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Jibin Mathews — portfolio. Plain HTML/CSS/JS, no build step.",
   "scripts": {
-    "test": "",
-    "start": "node server.js"
+    "start": "npx --yes serve@14.2.4 website -l 5173"
   },
-  "keywords": [
-    "Jibin",
-    "Portfolio",
-    "Jibin Mathews",
-    "portfolio"
-  ],
-  "author": "Jibin Mathews <jibinmathews7@gmail.com>",
+  "author": "Jibin Mathews",
   "license": "ISC",
-  "dependencies": {
-    "async": "^1.5.2",
-    "body-parser": "^1.14.2",
-    "chokidar": "^1.6.1",
-    "compression": "^1.0.1",
-    "cookie-parser": "^1.1.0",
-    "errorhandler": "^1.0.0",
-    "express": "^4.2.0",
-    "express-session": "^1.1.0",
-    "firebase-admin": "^4.0.5",
-    "jgen": "git+https://github.com/jazzyarchitects/jGen.git",
-    "jlogger": "^1.3.0",
-    "jsonwebtoken": "^7.1.9",
-    "lodash": "^3.0.0",
-    "mongoose": "^4.0",
-    "mongoose-schema-extend": "^0.2.2",
-    "morgan": "^1.0.0",
-    "nodemailer": "^2.6.4",
-    "redis": "^2.6.5",
-    "request": "^2.79.0",
-    "socket.io": "^1.7.3"
-  },
-  "devDependencies": {
-    "chai": "^3.5.0",
-    "eslint": "^4.18.2",
-    "eslint-config-google": "^0.7.1",
-    "grunt": "^1.0.1",
-    "grunt-contrib-clean": "^1.0.0",
-    "grunt-contrib-compress": "^1.4.1",
-    "grunt-contrib-concat": "^1.0.1",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-csslint": "^2.0.0",
-    "grunt-contrib-cssmin": "^2.0.0",
-    "grunt-contrib-eslint": "0.0.5",
-    "grunt-contrib-htmlmin": "^2.2.0",
-    "grunt-contrib-imagemin": "^1.0.1",
-    "grunt-contrib-uglify": "^2.2.0",
-    "grunt-contrib-watch": "^1.0.0",
-    "gruntify-eslint": "^3.1.0",
-    "imagemin-mozjpeg": "^6.0.0",
-    "jit-grunt": "^0.10.0",
-    "request": "^2.67.0",
-    "time-grunt": "^1.4.0"
-  },
-  "jgenConfig": {
-    "database": "Portfolio"
-  },
   "repository": {
     "url": "https://github.com/jazzyarchitects/Portfolio.git"
   }

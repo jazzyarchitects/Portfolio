@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jibin Mathews — Neural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05030c; --panel:rgba(22,14,44,.55); --line:rgba(170,140,255,.16); --line2:rgba(170,140,255,.32);
+  --text:#f1edff; --muted:#a59cc7; --dim:#6c6490;
+  --magenta:#ff4fd8; --violet:#8b5cff; --cyan:#3be8ff; --lime:#b8ff5c;
+  --grad:linear-gradient(90deg,var(--cyan),var(--violet) 50%,var(--magenta));
+  --sans:"Sora",system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.03em}
+p{margin:0}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+
+/* aurora */
+.aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(90px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:5%;top:0;background:#5b2bff}
+.aurora i:nth-child(2){width:38vw;height:38vw;right:5%;top:10%;background:#ff2fc0;animation-duration:28s}
+.aurora i:nth-child(3){width:34vw;height:34vw;left:35%;top:45%;background:#00c6ff;animation-duration:32s;opacity:.7}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,transparent,var(--bg) 75%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+
+/* nav */
+nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;
+  background:rgba(12,8,28,.6);backdrop-filter:blur(16px);border:1px solid var(--line)}
+nav a{color:var(--muted);font-size:13px;padding:8px 14px;white-space:nowrap;border-radius:999px;transition:.2s}
+nav a:hover{color:var(--text);background:rgba(139,92,255,.18)}
+nav a.me{color:var(--text);font-weight:600}
+nav a.me::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--grad);margin-right:8px;box-shadow:0 0 12px var(--magenta)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 0 60px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 45% at 50% 48%,rgba(5,3,12,.85),transparent 80%)}
+.badge{display:inline-flex;align-items:center;gap:10px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding:7px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(20,12,40,.6)}
+.badge b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spark{width:14px;height:14px}
+h1{font-size:clamp(44px,8vw,108px);font-weight:800;margin:26px auto 22px;max-width:1000px}
+.shine{background:linear-gradient(90deg,#fff 0%,#c9b8ff 20%,var(--cyan) 35%,var(--violet) 55%,var(--magenta) 75%,#fff 100%);background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{color:var(--muted);font-size:clamp(17px,1.8vw,20px);max-width:680px;margin:0 auto;font-weight:300}
+
+/* prompt */
+.prompt{margin:40px auto 0;width:min(760px,100%);text-align:left;border-radius:22px;padding:2px;background:var(--grad);box-shadow:0 0 80px -10px rgba(139,92,255,.55)}
+.prompt-in{border-radius:20px;background:rgba(10,6,22,.94);padding:16px 18px}
+.answer{font-size:15.5px;color:var(--text);min-height:0;max-height:260px;overflow:auto;white-space:pre-wrap}
+.answer:empty{display:none}
+.answer.has{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.answer .cur{display:inline-block;width:9px;height:17px;vertical-align:-3px;background:var(--magenta);margin-left:2px;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.thinking{font:13px var(--mono);background:linear-gradient(90deg,var(--dim),#fff,var(--dim));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.4s linear infinite}
+.row{display:flex;gap:10px;align-items:center}
+.row input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:15px var(--sans);padding:8px 2px}
+.row input::placeholder{color:var(--dim)}
+.send{width:40px;height:40px;border-radius:12px;border:0;cursor:pointer;background:var(--grad);display:grid;place-items:center;flex:none}
+.send svg{width:18px;height:18px;stroke:#0b0618;stroke-width:2.4;fill:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{font:12.5px var(--mono);color:var(--muted);background:rgba(139,92,255,.1);border:1px solid var(--line);padding:7px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.chips button:hover{color:var(--text);border-color:var(--violet);background:rgba(139,92,255,.22)}
+.disclaim{font:11px var(--mono);color:var(--dim);margin-top:12px;text-align:center}
+
+/* sections */
+section.s{padding:110px 0}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+.h2{font-size:clamp(32px,4.6vw,56px);font-weight:700;max-width:760px}
+.lead{color:var(--muted);margin-top:14px;max-width:640px;font-weight:300;font-size:18px}
+
+/* stats as model card */
+.card-model{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel);backdrop-filter:blur(10px)}
+.card-model div{padding:26px;border-right:1px solid var(--line)}
+.card-model div:last-child{border-right:0}
+.card-model dt{font:11.5px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.card-model dd{margin:6px 0 0;font-size:40px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* embedding space */
+.embed{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.space{position:relative;aspect-ratio:1.25;border-radius:24px;border:1px solid var(--line);background:
+  radial-gradient(circle at 50% 50%,rgba(139,92,255,.12),transparent 65%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/10% 12.5%,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/10% 12.5%;overflow:hidden}
+.dot{position:absolute;translate:-50% -50%;display:flex;align-items:center;gap:6px;font:11.5px var(--mono);color:var(--muted);white-space:nowrap;transition:.3s}
+.dot::before{content:"";width:var(--s,8px);height:var(--s,8px);border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.dot.big{color:var(--text);font-weight:500}
+.space:hover .dot{opacity:.35}.space .dot:hover{opacity:1;color:#fff;scale:1.15}
+.legend{display:grid;gap:16px}
+.legend div{display:flex;gap:14px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.legend i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.legend h3{font-size:17px;margin-bottom:4px}
+.legend p{color:var(--muted);font-size:14.5px;font-weight:300}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.w{position:relative;border-radius:20px;padding:26px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);overflow:hidden;transition:transform .3s,border-color .3s}
+.w::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,var(--magenta),var(--cyan),transparent);opacity:0;transition:opacity .4s;animation:spin 5s linear infinite}
+.w::after{content:"";position:absolute;inset:1px;border-radius:19px;background:#0b0718}
+.w>*{position:relative;z-index:1}
+.w:hover{transform:translateY(-4px)}.w:hover::before{opacity:1}
+@keyframes spin{to{transform:rotate(1turn)}}
+.w.big{grid-column:span 2}
+.w .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tok{font:11px var(--mono);padding:3px 8px;border-radius:6px;background:rgba(139,92,255,.16);color:#cdbcff;border:1px solid var(--line)}
+.tok.ai{background:rgba(255,79,216,.14);color:#ff9be9}
+.w h3{font-size:20px;margin-bottom:10px}
+.w p{color:var(--muted);font-size:15px;font-weight:300}
+.w ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.w li{font-size:14px;color:var(--muted);padding-left:20px;position:relative}
+.w li::before{content:"→";position:absolute;left:0;color:var(--cyan)}
+.w .st{margin-top:16px;font:11.5px var(--mono);color:var(--dim)}
+
+/* training run */
+.run{margin-top:48px;position:relative}
+.run-track{height:4px;border-radius:2px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:28px}
+.run-track i{display:block;height:100%;width:0;background:var(--grad);transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.run.in .run-track i{width:100%}
+.epochs{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.ep{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.ep .n{font:11px var(--mono);color:var(--magenta)}
+.ep .w8{font:11px var(--mono);color:var(--dim);margin-top:2px}
+.ep h3{font-size:14.5px;margin:8px 0 4px;letter-spacing:-.01em}
+.ep .o{font:12px var(--mono);color:var(--cyan)}
+.ep p{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:300}
+
+/* now */
+.now{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.now div{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.now .pc{font:12px var(--mono);color:var(--lime)}
+.now h3{font-size:16.5px;margin:8px 0 6px}
+.now p{font-size:14px;color:var(--muted);font-weight:300}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.07);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad)}
+
+/* feedback */
+.fb{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.fb figure{margin:0;padding:26px;border-radius:20px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.fb blockquote{margin:0;font-size:16px;font-weight:300}
+.fb figcaption{font:12px var(--mono);color:var(--dim)}
+.fb figcaption b{display:block;font:600 14.5px var(--sans);color:var(--text)}
+.thumbs{font:12px var(--mono);color:var(--lime)}
+
+/* contact */
+.cta{text-align:center;padding:120px 0 80px}
+.cta h2{font-size:clamp(40px,7vw,90px);font-weight:800}
+.btn{display:inline-flex;margin-top:30px;padding:16px 28px;border-radius:16px;background:var(--grad);color:#0b0618;font-weight:700;box-shadow:0 20px 60px -15px var(--magenta);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.soc{display:flex;justify-content:center;gap:24px;margin-top:26px;font:13px var(--mono)}
+.soc a{color:var(--muted)}.soc a:hover{color:var(--text)}
+footer{text-align:center;color:var(--dim);font:12px var(--mono);padding:0 0 40px}
+
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .grid,.fb{grid-template-columns:1fr 1fr}.w.big{grid-column:span 2}
+  .embed{grid-template-columns:1fr}
+  .epochs{grid-template-columns:repeat(2,1fr)}
+  .now{grid-template-columns:1fr 1fr}
+  .card-model{grid-template-columns:1fr 1fr}.card-model div:nth-child(2){border-right:0}.card-model div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:640px){
+  nav a:not(.me):not(:last-child){display:none}
+  .grid,.fb,.now{grid-template-columns:1fr}.w.big{grid-column:auto}
+  .epochs{grid-template-columns:1fr}
+  section.s{padding:80px 0}
+  .dot{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav aria-label="Primary">
+  <a class="me" href="#top">jibin</a>
+  <a href="#space">Latent space</a>
+  <a href="#work">Work</a>
+  <a href="#run">Training run</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+<section class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="badge"><svg class="spark" viewBox="0 0 24 24" fill="url(#g)"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3be8ff"/><stop offset="1" stop-color="#ff4fd8"/></linearGradient></defs><path d="M12 0c1 6 6 11 12 12-6 1-11 6-12 12-1-6-6-11-12-12 6-1 11-6 12-12z"/></svg> <b>Platform × AI</b> · Cloud Platform @ Postman</span>
+    <h1><span class="shine">Infrastructure for intelligence.</span></h1>
+    <p class="sub">I'm Jibin. I build the platforms AI runs on, and the agents that help run the platform: private LLM connectivity across three clouds, AI gateways, guardrails, and a fleet of about 30 Kubernetes clusters.</p>
+
+    <div class="prompt" role="region" aria-label="Ask about Jibin">
+      <div class="prompt-in">
+        <div class="answer" id="answer" aria-live="polite"></div>
+        <form class="row" id="ask">
+          <input id="q" autocomplete="off" placeholder="Ask anything about Jibin's work…" aria-label="Your question">
+          <button class="send" aria-label="Ask"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <p class="disclaim">answers are pre-written from my résumé · no model is called · no data leaves your browser</p>
+  </div>
+</section>
+
+<section class="s" id="space">
+  <div class="wrap">
+    <p class="eyebrow rv">// embeddings</p>
+    <h2 class="h2 rv">My latent space</h2>
+    <p class="lead rv">Where my work clusters. Hover over a point to bring it forward.</p>
+    <dl class="card-model rv" id="stats"></dl>
+    <div class="embed" style="margin-top:40px">
+      <div class="space rv" id="plot" role="img" aria-label="Scatter of skills clustered into AI, Kubernetes, multi-cloud and security groups"></div>
+      <div class="legend rv" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="work">
+  <div class="wrap">
+    <p class="eyebrow rv">// outputs</p>
+    <h2 class="h2 rv">Selected work</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="s" id="run">
+  <div class="wrap">
+    <p class="eyebrow rv">// training run</p>
+    <h2 class="h2 rv">Ten years of training data</h2>
+    <p class="lead rv">Each epoch built on the last: from mobile and Node.js, to DevOps, to platform leadership.</p>
+    <div class="run rv" id="runbox"><div class="run-track"><i></i></div><div class="epochs" id="epochs"></div></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow rv">// inference in progress</p>
+    <h2 class="h2 rv">What I'm working on now</h2>
+    <div class="now" id="now"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <p class="eyebrow rv">// human feedback</p>
+    <h2 class="h2 rv">What people I've worked with say</h2>
+    <div class="fb" id="fb"></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <p class="eyebrow rv">// open a session</p>
+    <h2 class="rv"><span class="shine">Let's talk.</span></h2>
+    <a class="btn rv" id="mail" href="#">Say hello</a>
+    <div class="soc rv" id="soc"></div>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr"></span> Jibin Mathews · hand-written HTML, CSS & JS</footer>
+
+<script src="content.js"></script>
+<script>
+(() => {
+const P = window.PORTFOLIO, $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- neural net canvas ---------- */
+(function net(){
+  const cv = $('#net'), ctx = cv.getContext('2d');
+  let W,H,layers=[],sig=[],t=0,raf;
+  function build(){
+    const d = Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0);
+    const cols = W<700?5:8, sizes=[]; for(let i=0;i<cols;i++) sizes.push(i===0||i===cols-1?4:5+((i*7)%4));
+    layers = sizes.map((n,i)=>Array.from({length:n},(_,j)=>({x:W*(.06+.88*i/(cols-1)),y:H*(.14+.72*(j+.5)/n)+ (Math.random()-.5)*20,a:0})));
+  }
+  function fire(){
+    const path=[(Math.random()*layers[0].length)|0];
+    for(let i=1;i<layers.length;i++) path.push((Math.random()*layers[i].length)|0);
+    sig.push({path,p:0,s:.012+Math.random()*.012,hue:Math.random()});
+  }
+  function col(h,a){ // cyan → violet → magenta
+    const c = h<.5 ? [59+(139-59)*h*2,232-(232-92)*h*2,255] : [139+(255-139)*(h-.5)*2,92-(92-79)*(h-.5)*2,255-(255-216)*(h-.5)*2];
+    return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+  }
+  function frame(){
+    t++; ctx.clearRect(0,0,W,H);
+    ctx.lineWidth=1;
+    for(let i=0;i<layers.length-1;i++) for(const a of layers[i]) for(const b of layers[i+1]){
+      ctx.strokeStyle='rgba(150,120,255,.055)'; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+    if(Math.random()<.12 && sig.length<18) fire();
+    sig = sig.filter(s=>{
+      s.p+=s.s; const seg=Math.floor(s.p); if(seg>=layers.length-1) return false;
+      const f=s.p-seg, a=layers[seg][s.path[seg]], b=layers[seg+1][s.path[seg+1]];
+      ctx.strokeStyle=col(s.hue,.5); ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f); ctx.stroke();
+      const x=a.x+(b.x-a.x)*f, y=a.y+(b.y-a.y)*f, g=ctx.createRadialGradient(x,y,0,x,y,10);
+      g.addColorStop(0,col(s.hue,1)); g.addColorStop(1,col(s.hue,0)); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,10,0,7); ctx.fill();
+      a.a=1; if(f>.92) b.a=1; return true;
+    });
+    for(const L of layers) for(const n of L){
+      n.a*=.96; const r=3.2+n.a*3;
+      if(n.a>.05){const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,26*n.a+4); g.addColorStop(0,`rgba(255,79,216,${.5*n.a})`); g.addColorStop(1,'rgba(255,79,216,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,30,0,7); ctx.fill();}
+      ctx.fillStyle=`rgba(${200+55*n.a|0},${190-90*n.a|0},255,${.45+.55*n.a})`; ctx.beginPath(); ctx.arc(n.x,n.y,r,0,7); ctx.fill();
+    }
+    if(!reduced) raf=requestAnimationFrame(frame);
+  }
+  addEventListener('resize',()=>{build(); if(reduced) frame();});
+  new IntersectionObserver(([e])=>{ if(reduced) return; cancelAnimationFrame(raf); if(e.isIntersecting) raf=requestAnimationFrame(frame); }).observe(cv);
+  build(); if(reduced){ for(let i=0;i<10;i++){fire(); sig[i].p=Math.random()*(layers.length-1.2);} frame(); }
+})();
+
+/* ---------- ask box (scripted, no network) ---------- */
+const A = {
+  ai: { q: "What has Jibin built for AI?", k:/ai|llm|agent|model|openai|vertex|bedrock|gpt|claude|ml/i,
+    a: "For four quarters I was the directly responsible owner for Agent Mode's AI infrastructure at Postman. That meant private connectivity to Azure OpenAI, and to Vertex AI over Private Service Connect (I picked the design after costing HA VPN against interconnect). I also built dedicated AI-gateway clusters, Bedrock guardrails managed through Crossplane, and LLM tracing. Agent Mode now runs inside customers' private clouds on Azure.\n\nI also build agents that do platform toil: shift handoffs where every finding is verified, a design challenger agent that checks proposals against past incidents, and an architect → planner → builder agent system." },
+  staff: { q: "Why is he ready for staff?", k:/staff|principal|lead|senior|why|hire|level/i,
+    a: "Staff work is mostly about scope, and four things show it:\n\n1. Technical direction: RFCs on deploying reliably and securely, blue/green cluster upgrades, and the original VPC and private-cloud design.\n2. Cross-org programmes: owning Agent Mode's AI infrastructure for four quarters, and leading the legacy → Kubernetes migration through to switching the old stack off.\n3. Leverage: paved-road charts used by about 89 production service groups, around 60 how-to guides, and agents that remove repetitive requests.\n4. Reliability: turning incidents into lasting fixes such as zero-downtime credential rotation and versioned secrets." },
+  k8s: { q: "Tell me about the Kubernetes platform", k:/k8s|kube|cluster|eks|argo|helm|platform|parcel|deploy/i,
+    a: "The platform is cloud9: about 30 EKS clusters across alpha, beta, stage and production, managed by 5 Argo CD control planes. Changes flow down a set of layers, from shared Terraform modules to Terragrunt environments, cluster foundations, per-cluster overrides, and finally Parcels. Parcels is our YAML deployment abstraction, and about 89 production service groups use it.\n\nAfter the migration I hardened it: scaled the Argo CD controllers, added NodeLocal DNS, put KEDA on every app, added HPA-saturation alerts, and connected every VPC through Transit Gateway." },
+  now: { q: "What's he working on right now?", k:/now|current|today|working|next/i,
+    a: "Right now:\n• Replacing in-place EKS upgrades with blue/green cluster upgrades\n• Versioned Vault secrets through an ESO version resolver, piloting with Temporal\n• Temporal Nexus and Kafka platform improvements\n• Moving web entry onto the platform over PrivateLink" },
+  contact: { q: "How do I reach him?", k:/contact|email|reach|hire|talk|linkedin/i,
+    a: "Email is fastest: " + P.links.email + ". I'm also on LinkedIn and GitHub (jazzyarchitects). Happy to talk about platform engineering, Kubernetes at scale, multi-cloud architecture, or AI infrastructure." },
+};
+const ans = $('#answer'); let busy = false;
+$('#chips').innerHTML = Object.entries(A).map(([id,v])=>`<button type="button" data-id="${id}">${esc(v.q)}</button>`).join('');
+async function stream(text){
+  if(busy) return; busy=true; ans.classList.add('has');
+  ans.innerHTML='<span class="thinking">reasoning over 10 years of context…</span>';
+  await new Promise(r=>setTimeout(r, reduced?0:700));
+  if(reduced){ ans.textContent=text; busy=false; return; }
+  const toks = text.match(/\S+\s*|\n/g)||[]; let out='';
+  for(const tk of toks){ out+=tk; ans.innerHTML=esc(out)+'<span class="cur"></span>'; ans.scrollTop=ans.scrollHeight; await new Promise(r=>setTimeout(r,18+Math.random()*40)); }
+  ans.innerHTML=esc(out); busy=false;
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) stream(A[b.dataset.id].a);});
+$('#ask').addEventListener('submit',e=>{
+  e.preventDefault(); const q=$('#q').value.trim(); if(!q) return;
+  const hit = Object.values(A).find(v=>v.k.test(q));
+  stream(hit ? hit.a : "I don't have a pre-written answer for that one. Try asking about AI infrastructure, Kubernetes, staff-level scope, or what I'm working on now. Or just email me at " + P.links.email + ".");
+  $('#q').value='';
+});
+
+/* ---------- content ---------- */
+$('#stats').innerHTML = P.stats.map(s=>`<div><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`).join('');
+
+const clusters = [
+  {id:'ai', name:'AI infrastructure', c:'#ff4fd8', cx:72, cy:28, d:'Private LLM connectivity, AI gateways, guardrails, tracing, ops agents.',
+    pts:['Azure OpenAI','Vertex AI · PSC','Bedrock guardrails','AI gateway','Langfuse','Claude agents','SageMaker']},
+  {id:'k8s', name:'Kubernetes platform', c:'#3be8ff', cx:30, cy:32, d:'EKS fleet, GitOps, autoscaling, paved-road charts.',
+    pts:['EKS ×30','Argo CD','Helm','KEDA','Parcels','CoreDNS','Crossplane']},
+  {id:'cloud', name:'Multi-cloud & networking', c:'#8b5cff', cx:35, cy:74, d:'Azure, GCP and AWS foundations, PrivateLink, Transit Gateway.',
+    pts:['Terraform','Terragrunt','Azure','GCP','Transit GW','PrivateLink','Temporal']},
+  {id:'sec', name:'Secrets & security', c:'#b8ff5c', cx:74, cy:72, d:'Zero-downtime rotation, versioned secrets, OIDC CI, sovereign-cloud identity.',
+    pts:['Vault','ESO','OIDC','Key Vault','Go gateway','BYOK']},
+];
+let seed=7; const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+$('#plot').innerHTML = clusters.map(c=>`<span class="dot big" style="left:${c.cx}%;top:${c.cy}%;--c:${c.c};--s:14px">${esc(c.name)}</span>` +
+  c.pts.map((p,i)=>{const a=i/c.pts.length*6.283+rnd(), r=10+rnd()*9; return `<span class="dot" style="left:${c.cx+Math.cos(a)*r*1.1}%;top:${c.cy+Math.sin(a)*r*1.3}%;--c:${c.c}">${esc(p)}</span>`}).join('')).join('');
+$('#legend').innerHTML = clusters.map(c=>`<div style="--c:${c.c}"><i></i><div><h3>${esc(c.name)}</h3><p>${esc(c.d)}</p></div></div>`).join('');
+
+$('#grid').innerHTML = P.work.map((w,i)=>`<article class="w rv ${i===0||i===7?'big':''}">
+  <div class="meta">${w.tags.map(t=>`<span class="tok ${t==='ai'?'ai':''}">${esc(P.tagNames[t])}</span>`).join('')}<span class="tok">${esc(w.role)}</span></div>
+  <h3>${esc(w.t)}</h3><p>${esc(w.d)}</p>
+  ${i===0||i===7?`<ul>${w.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}
+  <div class="st">${w.stack.map(esc).join(' · ')}</div></article>`).join('');
+
+const J=[...P.journey].reverse();
+$('#epochs').innerHTML = J.map((j,i)=>`<div class="ep"><div class="n">epoch ${String(i+1).padStart(2,'0')} · ${esc(j.when)}</div>
+  <h3>${esc(j.t)}</h3><div class="o">${esc(j.org)}</div>${j.d?`<p>${esc(j.d)}</p>`:''}</div>`).join('');
+
+$('#now').innerHTML = P.now.map(n=>`<div class="rv"><span class="pc">● ${esc(n.stage)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p><div class="bar"><i style="width:${n.p*100}%"></i></div></div>`).join('');
+$('#fb').innerHTML = P.quotes.map(q=>`<figure class="rv"><span class="thumbs">▲ +1 helpful</span><blockquote>“${esc(q.q)}”</blockquote><figcaption><b>${esc(q.who)}</b>${esc(q.ctx)}</figcaption></figure>`).join('');
+$('#mail').href='mailto:'+P.links.email; $('#mail').textContent=P.links.email;
+$('#soc').innerHTML=['linkedin','github','medium'].map(k=>`<a href="${P.links[k]}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('#yr').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv,.run').forEach(el=>reduced?el.classList.add('in'):io.observe(el));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jibin Mathews — Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#0d3a78; --paper2:#0b3169; --ink:#eaf3ff; --ink2:rgba(234,243,255,.72); --ink3:rgba(234,243,255,.42);
+  --grid:rgba(234,243,255,.07); --grid2:rgba(234,243,255,.14); --hi:#ffd166; --red:#ff7b7b;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-attachment:fixed}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(4,18,45,.55))}
+a{color:var(--hi);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+
+/* frame */
+.frame{position:relative;border:2px solid var(--ink);margin:16px;min-height:calc(100svh - 32px)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink3);pointer-events:none}
+.ticks{position:absolute;inset:0;pointer-events:none;font:10px var(--mono);color:var(--ink3)}
+.ticks span{position:absolute}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:2}
+header.top nav{display:flex;gap:22px}
+header.top nav a{color:var(--ink2)}header.top nav a:hover{color:var(--hi);text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.logo b{border:1.5px solid var(--ink);padding:2px 7px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:20px 28px 120px}
+.label{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hi)}
+h1{font-size:clamp(46px,6.6vw,92px);margin:16px 0 22px;text-transform:uppercase}
+h1 .o{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.hero p.sum{color:var(--ink2);font-size:19px;max-width:560px}
+.specs{margin-top:30px;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;border:1px solid var(--ink3)}
+.specs div{padding:12px 18px;border-right:1px solid var(--ink3)}.specs div:last-child{border:0}
+.specs dt{font:10.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.specs dd{margin:2px 0 0;font:600 26px var(--mono)}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;border:1.5px solid var(--ink);color:var(--ink);transition:.2s}
+.b:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.b.fill{background:var(--hi);border-color:var(--hi);color:#132a52}.b.fill:hover{background:transparent;color:var(--hi)}
+
+.drawing{position:relative}
+.drawing svg{width:100%;height:auto;overflow:visible}
+.drawing .ln{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.drawing .ln2{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:4 4}
+.drawing .face{fill:rgba(234,243,255,.05)}
+.drawing .pod{fill:none;stroke:var(--hi);stroke-width:1.3}
+.drawing .note{font:11px var(--mono);fill:var(--ink2);letter-spacing:.04em}
+.drawing .note.hi{fill:var(--hi)}
+.drawing .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+.drawing .fadein{opacity:0;animation:fi .8s forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1}}
+.flow{fill:var(--hi);filter:drop-shadow(0 0 4px var(--hi))}
+
+/* title block */
+.tblock{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:auto auto auto;border:1.5px solid var(--ink);font:10.5px var(--mono);text-transform:uppercase;background:var(--paper2)}
+.tblock div{padding:6px 12px;border-right:1px solid var(--ink3);border-bottom:1px solid var(--ink3)}
+.tblock div:nth-child(3n){border-right:0}.tblock div:nth-last-child(-n+3){border-bottom:0}
+.tblock span{display:block;color:var(--ink3);font-size:9px;letter-spacing:.1em}
+
+/* sheets */
+.sheet{padding:100px 0;position:relative}
+.sh-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;margin-bottom:46px;border-bottom:1.5px solid var(--ink);padding-bottom:18px}
+.sh-num{font:600 64px var(--mono);line-height:.9;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.sh-head h2{font-size:clamp(30px,4vw,52px);text-transform:uppercase}
+.sh-head p{font:12px var(--mono);color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3)}
+.pillars article{padding:24px;border-right:1px solid var(--ink3);position:relative}
+.pillars article:last-child{border:0}
+.pillars .id{font:11px var(--mono);color:var(--hi)}
+.pillars h3{font-size:22px;margin:10px 0 10px;text-transform:uppercase}
+.pillars p{color:var(--ink2);font-size:15.5px}
+
+.dwgs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.dwg{border:1.5px solid var(--ink);background:rgba(11,49,105,.65);display:grid;grid-template-rows:auto 1fr auto;transition:transform .25s, box-shadow .25s}
+.dwg:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--hi)}
+.dwg .bar{display:flex;justify-content:space-between;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:9px 14px;border-bottom:1px solid var(--ink3);color:var(--ink2)}
+.dwg .bar b{color:var(--hi);font-weight:500}
+.dwg .body{padding:20px 20px 16px}
+.dwg h3{font-size:24px;text-transform:uppercase;margin-bottom:10px}
+.dwg p{color:var(--ink2);font-size:15.5px}
+.dwg ul{margin:14px 0 0;padding:0;list-style:none;font:12.5px var(--mono);color:var(--ink);display:grid;gap:5px}
+.dwg li::before{content:"├─ ";color:var(--ink3)}
+.dwg li:last-child::before{content:"└─ "}
+.dwg .foot{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink3);font:11px var(--mono);text-transform:uppercase}
+.dwg .foot span{padding:8px 12px;border-right:1px solid var(--ink3)}
+
+table.rev{width:100%;border-collapse:collapse;font-size:15.5px}
+.rev th{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--ink)}
+.rev td{padding:16px 14px;border-bottom:1px solid var(--ink3);vertical-align:top}
+.rev td:first-child{font:600 13px var(--mono);color:var(--hi);white-space:nowrap}
+.rev td:nth-child(2){font:12.5px var(--mono);color:var(--ink2);white-space:nowrap}
+.rev td b{display:block;font-size:17px}
+.rev td span{color:var(--ink2)}
+.rev tr:hover td{background:rgba(234,243,255,.04)}
+
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.notes figure{margin:0;border:1px dashed var(--ink2);padding:22px;position:relative}
+.notes figure::before{content:attr(data-n);position:absolute;top:-11px;left:14px;background:var(--paper);padding:0 8px;font:11px var(--mono);color:var(--hi)}
+.notes blockquote{margin:0;font-size:16.5px}
+.notes figcaption{margin-top:14px;font:11.5px var(--mono);color:var(--ink3);text-transform:uppercase}
+.notes figcaption b{color:var(--ink)}
+
+.now{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--ink3)}
+.now div{padding:20px;border-right:1px solid var(--ink3)}.now div:last-child{border:0}
+.now .st{font:11px var(--mono);color:var(--hi);text-transform:uppercase}
+.now h3{font-size:18px;text-transform:uppercase;margin:8px 0}
+.now p{font-size:14.5px;color:var(--ink2)}
+.gauge{margin-top:14px;height:8px;border:1px solid var(--ink2);background:repeating-linear-gradient(90deg,transparent 0 9px,var(--ink3) 9px 10px)}
+.gauge i{display:block;height:100%;background:var(--hi)}
+
+.contact{text-align:center;padding:120px 0 140px}
+.contact h2{font-size:clamp(44px,8vw,110px);text-transform:uppercase}
+.contact h2 .o{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.contact .btns{justify-content:center}
+footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30px;text-transform:uppercase;letter-spacing:.1em}
+
+.rv{opacity:0;transform:translateY(16px);transition:.7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;padding-bottom:170px}
+  .pillars,.now{grid-template-columns:1fr 1fr}.pillars article:nth-child(2),.now div:nth-child(2){border-right:0}
+  .pillars article:nth-child(-n+2),.now div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .dwgs,.notes{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .frame{margin:8px}
+  header.top nav a:not(:last-child){display:none}
+  .hero{padding:10px 18px 190px}
+  .specs{grid-template-columns:1fr 1fr}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .pillars,.now{grid-template-columns:1fr}.pillars article,.now div{border-right:0!important;border-bottom:1px solid var(--ink3)}
+  .rev td:nth-child(2){display:none}.rev th:nth-child(2){display:none}
+  .sh-num{font-size:44px}
+  .tblock{left:12px;right:12px;grid-template-columns:1fr 1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drawing .draw{stroke-dashoffset:0}.drawing .fadein{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="frame" id="top">
+  <header class="top">
+    <a class="logo" href="#top"><b>JM</b> Jibin Mathews</a>
+    <nav><a href="#s1">01 Scope</a><a href="#s2">02 Work</a><a href="#s3">03 Revisions</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="label rv">// Platform Engineering · Staff scope</p>
+      <h1 class="rv">Designing the <span class="o">platform</span> others build on</h1>
+      <p class="sum rv" id="sum"></p>
+      <dl class="specs rv" id="specs"></dl>
+      <div class="btns rv"><a class="b fill" href="#s2">View drawings →</a><a class="b" href="#contact">Contact</a></div>
+    </div>
+    <div class="drawing" aria-hidden="true"><svg id="iso" viewBox="0 0 700 540"></svg></div>
+  </section>
+
+  <div class="tblock" id="tblock"></div>
+</div>
+
+<main class="wrap">
+  <section class="sheet" id="s1">
+    <div class="sh-head rv"><span class="sh-num">01</span><div><h2>Scope of work</h2><p>Sheet 01 of 04 · staff-level responsibilities</p></div></div>
+    <div class="pillars rv" id="pillars"></div>
+  </section>
+
+  <section class="sheet" id="s2">
+    <div class="sh-head rv"><span class="sh-num">02</span><div><h2>Drawings</h2><p>Sheet 02 of 04 · selected work</p></div></div>
+    <div class="dwgs" id="dwgs"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sh-head rv"><span class="sh-num">02b</span><div><h2>Under construction</h2><p>Work in progress</p></div></div>
+    <div class="now rv" id="now"></div>
+  </section>
+
+  <section class="sheet" id="s3">
+    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Revision history</h2><p>Sheet 03 of 04 · career</p></div></div>
+    <table class="rev rv"><thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead><tbody id="rev"></tbody></table>
+  </section>
+
+  <section class="sheet">
+    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Reviewer notes</h2><p>Sheet 04 of 04 · recommendations</p></div></div>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="label rv">// Request for proposal</p>
+    <h2 class="rv">Let's <span class="o">build</span>.</h2>
+    <div class="btns rv" id="cbtns"></div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> J. Mathews · Drawn by hand in HTML, CSS & JS · Not to scale</footer>
+
+<script src="content.js"></script>
+<script>
+(() => {
+const P = window.PORTFOLIO, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$('#sum').textContent = P.summary;
+$('#specs').innerHTML = P.stats.map(s=>`<div><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`).join('');
+$('#tblock').innerHTML = [['Project','Cloud Platform'],['Drawn by','J. Mathews'],['Scale','1 : 30 clusters'],['Org','Postman'],['Location',P.location],['Sheet','00 / 04']]
+  .map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('');
+
+/* ---------- isometric drawing ---------- */
+(function iso(){
+  const svg = $('#iso'), cx = 250, w = 190, h = 95, th = 16;
+  const layers = [
+    { y: 120, name: 'L5 · Parcels / charts', note: 'service teams deploy here' },
+    { y: 225, name: 'L2–3 · Cluster foundations', note: 'argo cd · keda · dns · eso' },
+    { y: 330, name: 'L1 · Environments', note: 'terragrunt · non-prod / prod' },
+    { y: 435, name: 'L0 · Terraform modules', note: 'aws · azure · gcp' },
+  ];
+  const P2 = (x,y)=>`${x.toFixed(1)},${y.toFixed(1)}`;
+  let out = '', d = 0;
+  const path = (dstr, cls, delay) => `<path class="${cls} draw" style="--d:${delay}s" d="${dstr}"/>`;
+  [...layers].reverse().forEach((L,i) => {
+    const t=[cx,L.y-h], r=[cx+w,L.y], b=[cx,L.y+h], l=[cx-w,L.y];
+    d = i*0.35;
+    out += `<path class="face fadein" style="--d:${d+.8}s" d="M${P2(...t)}L${P2(...r)}L${P2(...b)}L${P2(...l)}Z"/>`;
+    out += path(`M${P2(...t)}L${P2(...r)}L${P2(...b)}L${P2(...l)}Z`, 'ln', d);
+    out += path(`M${P2(...l)}L${P2(l[0],l[1]+th)}L${P2(b[0],b[1]+th)}L${P2(r[0],r[1]+th)}L${P2(...r)}M${P2(...b)}L${P2(b[0],b[1]+th)}`, 'ln', d+.2);
+    // leader line + note
+    const lx = cx+w+8, ly = L.y+th/2;
+    out += `<path class="ln2 fadein" style="--d:${d+1}s" d="M${P2(r[0]-30,r[1]+12)}L${P2(lx+20,ly+26)}L${P2(lx+120,ly+26)}"/>`;
+    out += `<text class="note hi fadein" style="--d:${d+1.1}s" x="${lx+22}" y="${ly+20}">${esc(L.name)}</text>`;
+    out += `<text class="note fadein" style="--d:${d+1.2}s" x="${lx+22}" y="${ly+40}">${esc(L.note)}</text>`;
+  });
+  // pods on the top layer (hexagons on an isometric grid)
+  const top = layers[0];
+  for (let i=-2;i<=2;i++) for (let j=-1;j<=1;j++){
+    const x = cx + (i - j) * 34, y = top.y + (i + j) * 17 - 8;
+    if (Math.abs(i)+Math.abs(j) > 3) continue;
+    let hx=''; for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6; hx+=(k?'L':'M')+P2(x+11*Math.cos(a), y+6.5*Math.sin(a));}
+    out += `<path class="pod draw" style="--d:${1.9+((i+2)*3+j)*0.05}s" d="${hx}Z"/>`;
+  }
+  // vertical flow guide + dimension line
+  out += `<path id="flowpath" class="ln2 fadein" style="--d:2s" d="M${cx},${layers[3].y+h+th+10} L${cx},${layers[0].y-h-30}"/>`;
+  out += `<path class="ln2 fadein" style="--d:2.2s" d="M40,${layers[0].y} L40,${layers[3].y} M32,${layers[0].y} L48,${layers[0].y} M32,${layers[3].y} L48,${layers[3].y}"/>`;
+  out += `<text class="note fadein" style="--d:2.3s" transform="translate(28 ${(layers[0].y+layers[3].y)/2}) rotate(-90)" text-anchor="middle">changes flow ↑ · drift reconciled ↓</text>`;
+  out += `<text class="note hi fadein" style="--d:2.4s" x="${cx}" y="${layers[0].y-h-40}" text-anchor="middle">FIG. 1 — cloud9 platform, exploded view</text>`;
+  if(!reduced) for(let k=0;k<3;k++) out += `<circle class="flow" r="3.2"><animateMotion dur="3.2s" begin="${2.4+k*1.07}s" repeatCount="indefinite" rotate="auto"><mpath href="#flowpath"/></animateMotion></circle>`;
+  svg.innerHTML = out;
+  svg.querySelectorAll('.draw').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+})();
+
+$('#pillars').innerHTML = P.pillars.map((p,i)=>`<article><span class="id">§1.${i+1}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join('');
+$('#dwgs').innerHTML = P.work.map((w,i)=>`<article class="dwg rv">
+  <div class="bar"><span>DWG-${String(i+1).padStart(3,'0')}</span><b>${esc(w.role)}</b></div>
+  <div class="body"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><ul>${w.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="foot">${w.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></article>`).join('');
+$('#now').innerHTML = P.now.map(n=>`<div><span class="st">▲ ${esc(n.stage)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p><div class="gauge"><i style="width:${n.p*100}%"></i></div></div>`).join('');
+const J = P.journey;
+$('#rev').innerHTML = J.map((j,i)=>`<tr><td>${String.fromCharCode(65+J.length-1-i)}</td><td>${esc(j.when)}</td><td><b>${esc(j.t)} — ${esc(j.org)}</b><span>${esc(j.d)}${j.link?` <a href="${j.link}" target="_blank" rel="noopener">Read about Matrix ↗</a>`:''}</span></td></tr>`).join('');
+$('#notes').innerHTML = P.quotes.map((q,i)=>`<figure class="rv" data-n="NOTE ${i+1}"><blockquote>“${esc(q.q)}”</blockquote><figcaption><b>${esc(q.who)}</b> · ${esc(q.ctx)}</figcaption></figure>`).join('');
+$('#cbtns').innerHTML = `<a class="b fill" href="mailto:${P.links.email}">${esc(P.links.email)}</a>` + ['linkedin','github','medium'].map(k=>`<a class="b" href="${P.links[k]}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('#yr').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>reduced?el.classList.add('in'):io.observe(el));
+})();
+</script>
+</body>
+</html>
