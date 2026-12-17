@@ -175,6 +175,12 @@ window.PORTFOLIO = {
       stage: "In flight",
       p: 0.5,
     },
+    {
+      t: "Post-quantum transport",
+      d: "Moving every TLS and VPN handshake the platform runs to hybrid ML-KEM, most exposed hops first.",
+      stage: "Next quarter",
+      p: 0.05,
+    },
   ],
   journey: [
     {
