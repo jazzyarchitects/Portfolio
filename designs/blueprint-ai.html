@@ -209,7 +209,7 @@ svg.dw{width:100%;height:auto;overflow:visible}
 .dwg .foot{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink3);font:11px var(--mono);text-transform:uppercase}
 .dwg .foot span{padding:8px 12px;border-right:1px solid var(--ink3)}
 
-.now{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3)}
+.now{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink3)}
 .now div{padding:20px;border-right:1px solid var(--ink3)}.now div:last-child{border:0}
 .now .st{font:11px var(--mono);color:var(--hi);text-transform:uppercase}
 .now h3{font-size:18px;text-transform:uppercase;margin:8px 0}
@@ -246,6 +246,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
   .hero{grid-template-columns:1fr;padding-bottom:170px}
   .pillars,.now{grid-template-columns:1fr 1fr}.pillars article:nth-child(2),.now div:nth-child(2){border-right:0}
   .pillars article:nth-child(-n+2),.now div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .now>div{border-right:0;border-bottom:1px solid var(--ink3)}.now>div:nth-child(odd):not(:last-child){border-right:1px solid var(--ink3)}.now>div:last-child{grid-column:1/-1;border-bottom:0}
   .dwgs,.notes{grid-template-columns:1fr}.dwg.wide{grid-column:auto}
   .arow{font-size:16px}
 }
@@ -490,7 +491,7 @@ const A = [
     hot: ['harvest','decrypt','secrets','2030','every','hybrid','ml-kem','negotiated','enforce','signatures'],
     a: "That's the plan I'm proposing. Customers route secrets and live API traffic through the platform, and harvest-now, decrypt-later means traffic recorded today can be read once quantum computers arrive. NIST retires classical key exchange after 2030.\nThe proposal maps every TLS and IPsec handshake we operate and moves each one to hybrid ML-KEM, starting with the most exposed hops: config and version bumps first, upgrades later. Success is measured as negotiated, not configured. Then we enforce it where we own both ends. Post-quantum signatures come in a later phase." },
   { q: "What's rolling out now?", k: /now|current|today|working|next/i,
-    hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','proposal','piloting','starting','flight'],
+    hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','post-quantum','proposal','piloting','starting','flight','next'],
     a: P.now.map(n => `${n.t} (${n.stage.toLowerCase()}): ${n.d}`).join('\n') },
 ];
 const STOP = new Set('a an the is he his what how do does has have for of to in on and or it its jibin me my i you your about with are was be can that this which who why'.split(' '));
