@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d3a78">
+<title>Jibin Mathews — Blueprint AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#0d3a78; --paper2:#0b3169; --ink:#eaf3ff; --ink2:rgba(234,243,255,.72); --ink3:rgba(234,243,255,.42);
+  --grid:rgba(234,243,255,.07); --grid2:rgba(234,243,255,.14); --hi:#ffd166;
+  --ai:#9ff3ff; --ai2:#e0a8ff; --aiglow:rgba(159,243,255,.55);
+  --card:rgba(11,49,105,.65); --hover:rgba(234,243,255,.04); --bar:transparent; --barfg:var(--ink2);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;background:#f4f2ec}
+
+/* ---- blueprint zone (hero only) ---- */
+.blue-zone{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.blue-zone{position:relative;padding:16px;color:var(--ink)}
+.blue-zone::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(4,18,45,.55))}
+.blue-zone>.frame{z-index:1}
+/* the print "develops": blue washes out into drafting paper */
+.taper{height:min(46vh,420px);position:relative;margin-top:-1px;
+  background:linear-gradient(to bottom,#0d3a78 0%,#3d5f93 30%,#b9c3d1 68%,#f4f2ec 100%)}
+.taper::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(234,243,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.16) 1px,transparent 1px),
+    linear-gradient(rgba(234,243,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(234,243,255,.08) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  -webkit-mask:linear-gradient(to bottom,#000,transparent 75%);mask:linear-gradient(to bottom,#000,transparent 75%)}
+.taper span{position:absolute;left:50%;bottom:34%;translate:-50% 0;font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(15,42,85,.55);white-space:nowrap}
+
+/* ---- light drafting-paper theme for everything below the hero ---- */
+.paper{
+  --paper:#f4f2ec; --paper2:#ebe7dc; --ink:#0f2a55; --ink2:rgba(15,42,85,.78); --ink3:rgba(15,42,85,.42);
+  --grid:rgba(15,42,85,.045); --grid2:rgba(15,42,85,.08);
+  --hi:#b45309; --ai:#0e7490; --ai2:#7c3aed; --aiglow:rgba(124,58,237,.18);
+  --card:#fbfaf7; --hover:rgba(15,42,85,.035); --bar:#0f2a55; --barfg:#eaf3ff;
+  color:var(--ink);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:120px 120px;background-position:center top}
+.paper h1 .g,.paper h2 .g{text-shadow:none}
+.paper .b.fill{background:var(--ink);border-color:var(--ink);color:#f4f2ec}
+.paper .b.fill:hover{background:transparent;color:var(--ink)}
+.paper .dwg{box-shadow:0 1px 0 rgba(15,42,85,.06)}
+.paper .dwg:hover{box-shadow:6px 6px 0 var(--ink)}
+.paper .dwg.ai{border-color:var(--ai2);box-shadow:0 18px 40px -28px rgba(124,58,237,.55)}
+.paper .dwg.ai:hover{box-shadow:6px 6px 0 var(--ai2)}
+.paper .dwg .bar{background:var(--bar);color:var(--barfg);border-bottom-color:var(--bar)}
+.paper .dwg .bar b{color:#ffd166}.paper .dwg.ai .bar b{color:#9ff3ff}
+.paper .dwg .bar em{background:#9ff3ff;color:#0f2a55}
+.paper .dwg.ai .bar{background:linear-gradient(90deg,#0f2a55,#3b1d7a)}
+.paper .notes figure{background:var(--card)}
+.paper .pillars,.paper .now{background:var(--card)}
+.paper .sh-num.ai{filter:none}
+a{color:var(--hi);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+
+/* frame */
+.frame{position:relative;border:2px solid var(--ink);min-height:calc(100svh - 32px)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink3);pointer-events:none}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;font:12px var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:2}
+header.top nav{display:flex;gap:22px}
+header.top nav a{color:var(--ink2)}header.top nav a:hover{color:var(--hi);text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.logo b{border:1.5px solid var(--ink);padding:2px 7px}
+.logo i{font-style:normal;color:var(--ai);border:1px solid var(--ai);padding:1px 6px;font-size:10px;box-shadow:0 0 10px -2px var(--aiglow)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:10px 28px 120px}
+.label{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hi)}
+.label .ai{color:var(--ai);text-shadow:0 0 12px var(--aiglow)}
+h1{font-size:clamp(44px,6.2vw,88px);margin:16px 0 22px;text-transform:uppercase}
+h1 .o{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+h1 .g{color:var(--ai);text-shadow:0 0 28px var(--aiglow),0 0 2px var(--ai)}
+.hero p.sum{color:var(--ink2);font-size:19px;max-width:580px}
+.specs{margin-top:30px;display:grid;grid-template-columns:repeat(4,auto);justify-content:start;border:1px solid var(--ink3)}
+.specs div{padding:12px 18px;border-right:1px solid var(--ink3)}.specs div:last-child{border:0}
+.specs dt{font:10.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.specs dd{margin:2px 0 0;font:600 26px var(--mono)}
+.specs dd.ai{color:var(--ai);text-shadow:0 0 14px var(--aiglow)}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.b{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:12px 20px;border:1.5px solid var(--ink);color:var(--ink);transition:.2s}
+.b:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.b.fill{background:var(--hi);border-color:var(--hi);color:#132a52}.b.fill:hover{background:transparent;color:var(--hi)}
+.b.ai{border-color:var(--ai);color:var(--ai);box-shadow:0 0 18px -6px var(--aiglow)}.b.ai:hover{background:var(--ai);color:var(--paper)}
+
+/* drawings (shared) */
+svg.dw{width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linejoin:round}
+.ln2{fill:none;stroke:var(--ink3);stroke-width:1;stroke-dasharray:4 4}
+.face{fill:rgba(234,243,255,.045)}
+.face.ai{fill:rgba(159,243,255,.07)}
+.pod{fill:none;stroke:var(--hi);stroke-width:1.2}
+.neu{fill:var(--paper);stroke:var(--ai);stroke-width:1.4;filter:drop-shadow(0 0 3px var(--ai))}
+.syn{fill:none;stroke:var(--ai);stroke-width:1;opacity:.7}
+.route{fill:none;stroke:var(--ai2);stroke-width:1;stroke-dasharray:2 5;opacity:.8}
+.bound{fill:none;stroke:var(--hi);stroke-width:1.1;stroke-dasharray:8 5}
+.ep{fill:rgba(224,168,255,.12);stroke:var(--ai2);stroke-width:1.2}
+.note{font:11px var(--mono);fill:var(--ink2);letter-spacing:.04em}
+.note.hi{fill:var(--hi)}.note.ai{fill:var(--ai)}.note.sm{font-size:9.5px}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.2s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d,0s)}
+.fadein{opacity:0;animation:fi .8s forwards;animation-delay:var(--d,0s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1}}
+.tok{fill:var(--ai);filter:drop-shadow(0 0 5px var(--ai))}
+.tok.b{fill:var(--ai2);filter:drop-shadow(0 0 5px var(--ai2))}
+.pulse{animation:pl 2.4s ease-in-out infinite;animation-delay:var(--pd,0s)}
+@keyframes pl{0%,100%{stroke-width:1.4;r:var(--r0)}50%{stroke-width:2.4}}
+.fire{animation:fire 2.8s linear infinite;animation-delay:var(--fd,0s)}
+@keyframes fire{0%,70%,100%{opacity:.25}80%{opacity:1;stroke:#fff}}
+
+/* title block */
+.tblock{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(3,auto);border:1.5px solid var(--ink);font:10.5px var(--mono);text-transform:uppercase;background:var(--paper2)}
+.tblock div{padding:6px 12px;border-right:1px solid var(--ink3);border-bottom:1px solid var(--ink3)}
+.tblock div:nth-child(3n){border-right:0}.tblock div:nth-last-child(-n+3){border-bottom:0}
+.tblock span{display:block;color:var(--ink3);font-size:9px;letter-spacing:.1em}
+.tblock .ai{color:var(--ai)}
+
+/* sheets */
+.sheet{padding:100px 0;position:relative}
+.sh-head{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:end;margin-bottom:46px;border-bottom:1.5px solid var(--ink);padding-bottom:18px}
+.sh-num{font:600 64px var(--mono);line-height:.9;color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.sh-num.ai{-webkit-text-stroke-color:var(--ai);filter:drop-shadow(0 0 8px var(--aiglow))}
+.sh-head h2{font-size:clamp(30px,4vw,52px);text-transform:uppercase}
+.sh-head p{font:12px var(--mono);color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+/* ---------- 01 · attention panel (glass, not blueprint) ---------- */
+.paper{--glass:rgba(255,255,255,.93);--glass-line:rgba(15,42,85,.12)}
+.attn{border-radius:24px;padding:1.5px;background:linear-gradient(120deg,var(--ai),var(--ai2) 55%,var(--hi));box-shadow:0 30px 80px -40px var(--ai2)}
+.attn-in{border-radius:23px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);padding:24px 26px 18px;position:relative;overflow:hidden}
+.attn-in::before{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ai2) 22%,transparent),transparent 65%);pointer-events:none}
+.prompts{display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.prompts button{all:unset;cursor:pointer;font:500 14px var(--sans);color:var(--ink2);padding:8px 14px;border-radius:999px;border:1px solid var(--glass-line);background:color-mix(in srgb,var(--card) 70%,transparent);transition:.2s}
+.prompts button::before{content:"✦ ";color:var(--ai2)}
+.prompts button:hover{color:var(--ink);border-color:var(--ai2)}
+.prompts button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prompts button.on::before{color:var(--hi)}
+.prompts button:focus-visible{outline:2px solid var(--ai2);outline-offset:2px}
+.stage{position:relative;margin-top:22px;min-height:300px}
+.arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.arcs path{fill:none;stroke:url(#attnGrad);stroke-width:1.5;stroke-linecap:round;opacity:.75;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s cubic-bezier(.5,0,.2,1) forwards;animation-delay:var(--d,0s)}
+.arcs path.hot{opacity:1;stroke-width:2.6}
+.arcs circle{fill:var(--ai2)}
+.lbl{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-right:10px}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;position:relative;z-index:1}
+.qt{font:13px var(--mono);padding:4px 9px;border-radius:8px;border:1px dashed var(--glass-line);color:var(--ink3)}
+.qt.k{border-style:solid;border-color:color-mix(in srgb,var(--ai) 55%,transparent);color:var(--ink);background:color-mix(in srgb,var(--ai) 12%,transparent)}
+.arow{margin-top:78px;font:17px/1.95 var(--sans);color:var(--ink);position:relative;z-index:1;max-width:980px}
+.arow .lbl{display:block;margin-bottom:4px}
+.t{border-radius:5px;padding:2px 1px;background:color-mix(in srgb,var(--ai2) calc(var(--w,0) * 34%),transparent);animation:tokIn .35s ease both}
+.t.hot{box-shadow:inset 0 -2px 0 var(--ai2);cursor:help}
+.t.hot.lit{background:color-mix(in srgb,var(--ai2) 55%,transparent);color:var(--paper)}
+@keyframes tokIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
+.idle{font:15px var(--mono);color:var(--ink3);margin-top:18px}
+.idle b{color:var(--ai2);font-weight:500}
+.cursor{display:inline-block;width:9px;height:18px;border-radius:2px;background:var(--ai2);vertical-align:-3px;animation:bl .9s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--glass-line);font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.meta b{color:var(--ai2);font-weight:500}
+.heat{display:inline-flex;align-items:center;gap:8px}
+.heat i{width:90px;height:6px;border-radius:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ai2) 70%,transparent));border:1px solid var(--glass-line)}
+.ask{display:flex;gap:8px;margin-top:14px}
+.ask input{flex:1;min-width:0;font:15px var(--sans);color:var(--ink);background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--glass-line);border-radius:14px;padding:12px 16px;outline:0}
+.ask input:focus{border-color:var(--ai2)}
+.ask input::placeholder{color:var(--ink3)}
+.ask button{all:unset;cursor:pointer;width:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ai),var(--ai2));color:#fff;font-size:18px}
+.ask button:focus-visible{outline:2px solid var(--ai2);outline-offset:2px}
+
+/* ---------- 02 · transit map (not blueprint) ---------- */
+.metro{--l-inf:#7c3aed;--l-res:#0891b2;--l-ctl:#d97706;--l-pub:#a3a3a3;--zone:rgba(124,58,237,.055);--zone-line:rgba(124,58,237,.35);--st-fill:#fff;--st-line:#0f2a55;
+  border-radius:24px;background:var(--card);border:1px solid var(--glass-line);padding:22px 22px 0;overflow:hidden;box-shadow:0 30px 70px -50px rgba(15,42,85,.6)}
+.metro-scroll{overflow-x:auto;margin:0 -6px}
+.metro svg{display:block;width:100%;min-width:760px;height:auto}
+.ml{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.ml.inf{stroke:var(--l-inf)}.ml.res{stroke:var(--l-res)}.ml.ctl{stroke:var(--l-ctl)}
+.ml.pub{stroke:var(--l-pub);stroke-dasharray:2 14;stroke-width:7;opacity:.7}
+.xfer{fill:none;stroke:var(--st-line);stroke-width:3;opacity:.28;stroke-dasharray:1 7;stroke-linecap:round}
+.zone{fill:var(--zone);stroke:var(--zone-line);stroke-width:1.2;stroke-dasharray:6 6}
+.zl{font:600 11px var(--mono);letter-spacing:.14em;fill:var(--l-inf)}
+.st{cursor:pointer;outline:none}
+.st .dot{fill:var(--st-fill);stroke:var(--st-line);stroke-width:3.5;transition:stroke-width .2s}
+.st:hover .dot,.st:focus-visible .dot{stroke-width:5.5}
+.st.on .dot{fill:var(--hi);stroke:var(--st-line)}
+.sn{font:700 14px var(--sans);fill:var(--ink);letter-spacing:.02em;text-transform:uppercase}
+.ss{font:11px var(--mono);fill:var(--ink3)}
+.train{stroke:var(--st-fill);stroke-width:2}
+.train.inf{fill:var(--l-inf)}.train.res{fill:var(--l-res)}.train.ctl{fill:var(--l-ctl)}
+.closed{font:600 11px var(--mono);fill:#dc2626;letter-spacing:.08em}
+.board{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin:16px -22px 0;padding:18px 26px;background:#0b0d12;color:#ffcc66;font-family:var(--mono)}
+.board .bnow{all:unset;font-size:11px;letter-spacing:.16em;color:#7a6a45;text-transform:uppercase;display:block}
+.board h3{font:600 22px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffcc66;text-shadow:0 0 12px rgba(255,204,102,.45);margin-top:4px}
+.board p{color:#e8dcc0;font-size:13.5px;line-height:1.6;max-width:720px}
+.board .lines{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.board .lines span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;color:#0b0d12;font-weight:600}
+.mkey{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 4px 16px;font:12px var(--sans);color:var(--ink2)}
+.mkey span{display:inline-flex;align-items:center;gap:8px}
+.mkey i{width:26px;height:6px;border-radius:3px;display:inline-block}
+
+/* pillars, drawings, revisions, notes, now */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3)}
+.pillars article{padding:24px;border-right:1px solid var(--ink3)}
+.pillars article:last-child{border:0}
+.pillars .id{font:11px var(--mono);color:var(--hi)}
+.pillars h3{font-size:22px;margin:10px 0 10px;text-transform:uppercase}
+.pillars p{color:var(--ink2);font-size:15.5px}
+
+.dwgs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.dwg{border:1.5px solid var(--ink);background:var(--card);display:grid;grid-template-rows:auto 1fr auto;transition:transform .25s,box-shadow .25s}
+.dwg:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--hi)}
+.dwg.ai{border-color:var(--ai);box-shadow:0 0 30px -14px var(--aiglow)}
+.dwg.ai:hover{box-shadow:6px 6px 0 var(--ai),0 0 40px -10px var(--aiglow)}
+.dwg.wide{grid-column:span 2}
+.dwg .bar{display:flex;justify-content:space-between;gap:10px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:9px 14px;border-bottom:1px solid var(--ink3);color:var(--ink2)}
+.dwg .bar b{color:var(--hi);font-weight:500}
+.dwg.ai .bar b{color:var(--ai)}
+.dwg .bar em{font-style:normal;color:var(--paper);background:var(--ai);padding:0 6px;margin-left:8px}
+.dwg .body{padding:20px 20px 16px}
+.dwg h3{font-size:24px;text-transform:uppercase;margin-bottom:10px}
+.dwg p{color:var(--ink2);font-size:15.5px}
+.dwg ul{margin:14px 0 0;padding:0;list-style:none;font:12.5px var(--mono);display:grid;gap:5px}
+.dwg li::before{content:"├─ ";color:var(--ink3)}
+.dwg li:last-child::before{content:"└─ "}
+.dwg .foot{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink3);font:11px var(--mono);text-transform:uppercase}
+.dwg .foot span{padding:8px 12px;border-right:1px solid var(--ink3)}
+
+.now{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3)}
+.now div{padding:20px;border-right:1px solid var(--ink3)}.now div:last-child{border:0}
+.now .st{font:11px var(--mono);color:var(--hi);text-transform:uppercase}
+.now h3{font-size:18px;text-transform:uppercase;margin:8px 0}
+.now p{font-size:14.5px;color:var(--ink2)}
+.gauge{margin-top:14px;height:8px;border:1px solid var(--ink2);background:repeating-linear-gradient(90deg,transparent 0 9px,var(--ink3) 9px 10px)}
+.gauge i{display:block;height:100%;background:var(--hi)}
+
+table.rev{width:100%;border-collapse:collapse;font-size:15.5px}
+.rev th{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--ink)}
+.rev td{padding:16px 14px;border-bottom:1px solid var(--ink3);vertical-align:top}
+.rev td:first-child{font:600 13px var(--mono);color:var(--hi);white-space:nowrap}
+.rev td:nth-child(2){font:12.5px var(--mono);color:var(--ink2);white-space:nowrap}
+.rev td b{display:block;font-size:17px}
+.rev td span{color:var(--ink2)}
+.rev tr:hover td{background:var(--hover)}
+
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.notes figure{margin:0;border:1px dashed var(--ink2);padding:22px;position:relative}
+.notes figure::before{content:attr(data-n);position:absolute;top:-11px;left:14px;background:var(--paper);padding:0 8px;font:11px var(--mono);color:var(--hi)}
+.notes blockquote{margin:0;font-size:16.5px}
+.notes figcaption{margin-top:14px;font:11.5px var(--mono);color:var(--ink3);text-transform:uppercase}
+.notes figcaption b{color:var(--ink)}
+
+.contact{text-align:center;padding:120px 0 140px}
+.contact h2{font-size:clamp(40px,7.5vw,104px);text-transform:uppercase}
+.contact h2 .o{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.contact h2 .g{color:var(--ai);text-shadow:0 0 28px var(--aiglow)}
+.contact .btns{justify-content:center}
+footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30px;text-transform:uppercase;letter-spacing:.1em}
+
+.rv{opacity:0;transform:translateY(16px);transition:.7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;padding-bottom:170px}
+  .pillars,.now{grid-template-columns:1fr 1fr}.pillars article:nth-child(2),.now div:nth-child(2){border-right:0}
+  .pillars article:nth-child(-n+2),.now div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .dwgs,.notes{grid-template-columns:1fr}.dwg.wide{grid-column:auto}
+  .board{grid-template-columns:1fr}.board .lines{justify-content:flex-start}
+  .arow{font-size:16px}
+}
+@media(max-width:640px){
+  .blue-zone{padding:8px}
+  header.top{padding:18px}
+  header.top nav a:not(:last-child){display:none}
+  .hero{padding:10px 18px 190px}
+  h1{font-size:clamp(30px,10.4vw,46px);overflow-wrap:anywhere}
+  .hero>div{min-width:0}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}.specs div{padding:10px 12px}.specs dd{font-size:22px}.specs div:nth-child(2){border-right:0}.specs div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .pillars,.now{grid-template-columns:1fr}.pillars article,.now div{border-right:0!important;border-bottom:1px solid var(--ink3)}
+  .rev td:nth-child(2),.rev th:nth-child(2){display:none}
+  .sh-num{font-size:44px}
+  .tblock{left:12px;right:12px;grid-template-columns:1fr 1fr 1fr}
+  .path{padding:16px 8px 12px;overflow-x:auto}
+  .path svg{min-width:640px}
+}
+/* ================= dark mode (follows system theme) =================
+ * The hero is already a blueprint; below it the print fades into a
+ * night-shift drafting table instead of daylight paper. */
+@media (prefers-color-scheme: dark){
+  body{background:#0a0f19}
+  .taper{background:linear-gradient(to bottom,#0d3a78 0%,#0c2d5e 32%,#0b1a33 70%,#0a0f19 100%)}
+  .taper span{color:rgba(159,190,255,.45)}
+  .paper{
+    --paper:#0a0f19; --paper2:#0f1624; --ink:#e6edf7; --ink2:rgba(230,237,247,.74); --ink3:rgba(230,237,247,.42);
+    --grid:rgba(159,190,255,.035); --grid2:rgba(159,190,255,.07);
+    --hi:#ffb84d; --ai:#5ee0f5; --ai2:#b392ff; --aiglow:rgba(94,224,245,.28);
+    --card:#0f1625; --hover:rgba(230,237,247,.04); --bar:#13305e; --barfg:#eaf3ff}
+  .paper h1 .g,.paper h2 .g{text-shadow:0 0 24px var(--aiglow)}
+  .paper .b.fill{background:#ffd166;border-color:#ffd166;color:#132a52}
+  .paper .b.fill:hover{background:transparent;color:#ffd166}
+  .paper .dwg{box-shadow:none}
+  .paper .dwg:hover{box-shadow:6px 6px 0 #ffd166}
+  .paper .dwg.ai{box-shadow:0 18px 50px -26px rgba(179,146,255,.55)}
+  .paper .dwg.ai:hover{box-shadow:6px 6px 0 var(--ai2)}
+  .paper .dwg.ai .bar{background:linear-gradient(90deg,#13305e,#3b1d7a)}
+  .paper{--glass:rgba(11,16,28,.94);--glass-line:rgba(159,190,255,.14)}
+  .metro{--l-inf:#b392ff;--l-res:#5ee0f5;--l-ctl:#ffb84d;--l-pub:#6b7280;--zone:rgba(179,146,255,.06);--zone-line:rgba(179,146,255,.35);--st-fill:#0a0f19;--st-line:#e6edf7;box-shadow:none}
+  .board{background:#05070b}
+  .t.hot.lit{color:#0a0f19}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.fadein{opacity:1}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="blue-zone">
+<div class="frame" id="top">
+  <header class="top">
+    <a class="logo" href="#top"><b>JM</b> Jibin Mathews <i>AI·INFRA</i></a>
+    <nav><a href="#s1">01 Query</a><a href="#s2">02 Request path</a><a href="#s4">04 Drawings</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="label rv">// Platform engineering · <span class="ai">AI infrastructure</span> · staff scope</p>
+      <h1 class="rv">Designing the <span class="o">infrastructure</span> <span class="g">intelligence</span> runs on</h1>
+      <p class="sum rv">I build the private, multi-cloud foundation that AI workloads run on: model endpoints reachable only over private links, AI gateways and guardrails, and agents that operate the platform. Underneath it all is a fleet of about 30 Kubernetes clusters that hundreds of engineers ship on.</p>
+      <dl class="specs rv">
+        <div><dt>EKS clusters</dt><dd>~30</dd></div>
+        <div><dt>Model providers</dt><dd class="ai">3</dd></div>
+        <div><dt>Model traffic</dt><dd class="ai">Private</dd></div>
+        <div><dt>Quarters as AI DRI</dt><dd>4</dd></div>
+      </dl>
+      <div class="btns rv"><a class="b fill" href="#s4">View drawings →</a><a class="b ai" href="#s1">Query the drawings ✦</a><a class="b" href="#contact">Contact</a></div>
+    </div>
+    <div aria-hidden="true"><svg class="dw" id="iso" viewBox="0 0 720 640"></svg></div>
+  </section>
+
+  <div class="tblock">
+    <div><span>Project</span>AI Platform</div>
+    <div><span>Drawn by</span>J. Mathews</div>
+    <div><span>Scale</span>1 : 30 clusters</div>
+    <div><span>Org</span>Postman</div>
+    <div><span>Classification</span><b class="ai">Private link only</b></div>
+    <div><span>Sheet</span>00 / 06</div>
+  </div>
+</div>
+</div>
+<div class="taper" aria-hidden="true"><span>— print developing —</span></div>
+<div class="paper">
+
+<main class="wrap">
+  <section class="sheet" id="s1">
+    <div class="sh-head rv"><span class="sh-num ai">01</span><div><h2>Ask, and watch it attend</h2><p>Sheet 01 of 06 · answers stream token by token, and the lines show which words in your question each highlighted answer word links to · scripted, no model is called</p></div></div>
+    <div class="attn rv"><div class="attn-in">
+      <div class="prompts" id="prompts" role="group" aria-label="Suggested questions"></div>
+      <div class="stage" id="stage">
+        <svg class="arcs" id="arcs" aria-hidden="true"><defs><linearGradient id="attnGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ai)"/><stop offset="1" stop-color="var(--ai2)"/></linearGradient></defs></svg>
+        <div class="qrow" id="qrow"><span class="lbl">query</span><span class="qt">pick a question above, or type your own below</span></div>
+        <div class="arow" id="arow" aria-live="polite"><span class="lbl">response</span><div class="idle">// <b>idle</b>: waiting for a question</div></div>
+      </div>
+      <div class="meta"><span>state · <b id="m-state">idle</b></span><span>tokens · <b id="m-tok">0</b></span><span class="heat">attention <i></i> (illustrative)</span><span>pre-written answers · nothing leaves your browser</span></div>
+      <form class="ask" id="ask" autocomplete="off"><input id="ask-q" placeholder="Ask about AI infra, private connectivity, Kubernetes, staff scope…" aria-label="Your question"><button aria-label="Ask">↑</button></form>
+    </div></div>
+  </section>
+
+  <section class="sheet" id="s2">
+    <div class="sh-head rv"><span class="sh-num ai">02</span><div><h2>The private inference line</h2><p>Sheet 02 of 06 · fig. 2 · how an agent request reaches a model, drawn as a transit map · select a station</p></div></div>
+    <div class="metro rv">
+      <div class="metro-scroll"><svg id="metro" viewBox="0 0 1120 430" role="img" aria-label="Transit map: the inference line runs agent, AI gateway, guardrails, private endpoint, then branches to Azure OpenAI, Vertex AI and Bedrock, all inside a private zone. A response line runs back, and a control-plane line below connects Terragrunt, Argo CD, Crossplane and Terraform. The public internet line is closed."></svg></div>
+      <div class="mkey"><span><i style="background:var(--l-inf)"></i>Inference line · request</span><span><i style="background:var(--l-res)"></i>Response line · streamed tokens</span><span><i style="background:var(--l-ctl)"></i>Control-plane line · IaC & GitOps</span><span><i style="background:var(--l-pub);opacity:.6"></i>Public internet · closed</span></div>
+      <div class="board" id="board" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="s3">
+    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Scope of work</h2><p>Sheet 03 of 06 · staff-level responsibilities</p></div></div>
+    <div class="pillars rv" id="pillars"></div>
+  </section>
+
+  <section class="sheet" id="s4">
+    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Drawings</h2><p>Sheet 04 of 06 · selected work · AI infrastructure first</p></div></div>
+    <div class="dwgs" id="dwgs"></div>
+  </section>
+
+  <section class="sheet">
+    <div class="sh-head rv"><span class="sh-num">04b</span><div><h2>Under construction</h2><p>Work in progress</p></div></div>
+    <div class="now rv" id="now"></div>
+  </section>
+
+  <section class="sheet" id="s5">
+    <div class="sh-head rv"><span class="sh-num">05</span><div><h2>Revision history</h2><p>Sheet 05 of 06 · career</p></div></div>
+    <table class="rev rv"><thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead><tbody id="rev"></tbody></table>
+  </section>
+
+  <section class="sheet">
+    <div class="sh-head rv"><span class="sh-num">06</span><div><h2>Reviewer notes</h2><p>Sheet 06 of 06 · recommendations</p></div></div>
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="label rv">// Request for proposal</p>
+    <h2 class="rv">Let's build <span class="g">intelligent</span> <span class="o">infra</span>.</h2>
+    <div class="btns rv" id="cbtns"></div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> J. Mathews · Drawn by hand in HTML, CSS & JS · Not to scale</footer>
+</div>
+
+<script src="content.js"></script>
+<script>
+(() => {
+const P = window.PORTFOLIO, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f = n => n.toFixed(1), pt = (x,y) => `${f(x)},${f(y)}`;
+const prepDraw = svg => svg.querySelectorAll('.draw').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+
+/* =========================================================
+ * FIG. 1 — exploded AI stack, isometric
+ * ======================================================= */
+(function iso(){
+  const svg = $('#iso'), cx = 270, w = 200, h = 82, th = 14;
+  const L = [
+    { y: 120, name: 'L4 · Agents',               note: 'agent mode · ops agents',          ai: true },
+    { y: 230, name: 'L3 · AI gateway',           note: 'routing · guardrails · tracing',    ai: true },
+    { y: 340, name: 'L2 · Model endpoints',      note: 'azure openai · vertex · bedrock',   ai: true },
+    { y: 450, name: 'L1 · Private connectivity', note: 'psc · privatelink · vpn',           ai: false },
+    { y: 560, name: 'L0 · Kubernetes platform',  note: 'eks ×30 · argo cd · crossplane',    ai: false },
+  ];
+  // map plate coords (u,v ∈ [-1,1]) to screen
+  const at = (Ly,u,v) => [cx + (u - v) * w / 2, Ly + (u + v) * h / 2];
+  let o = '';
+  const D = (d, cls, delay) => `<path class="${cls} draw" style="--d:${delay}s" d="${d}"/>`;
+  const plate = (Ly) => { const t=[cx,Ly-h], r=[cx+w,Ly], b=[cx,Ly+h], l=[cx-w,Ly]; return {t,r,b,l}; };
+
+  [...L].reverse().forEach((Lr, i) => {
+    const {t,r,b,l} = plate(Lr.y), d = i * 0.3;
+    o += `<path class="face ${Lr.ai?'ai':''} fadein" style="--d:${d+.7}s" d="M${pt(...t)}L${pt(...r)}L${pt(...b)}L${pt(...l)}Z"/>`;
+    o += D(`M${pt(...t)}L${pt(...r)}L${pt(...b)}L${pt(...l)}Z`, 'ln', d);
+    o += D(`M${pt(...l)}L${pt(l[0],l[1]+th)}L${pt(b[0],b[1]+th)}L${pt(r[0],r[1]+th)}L${pt(...r)}M${pt(...b)}L${pt(b[0],b[1]+th)}`, 'ln', d + .15);
+    const lx = cx + w + 8, ly = Lr.y + th / 2;
+    o += `<path class="ln2 fadein" style="--d:${d+1}s" d="M${pt(r[0]-30,r[1]+12)}L${pt(lx+20,ly+24)}L${pt(lx+150,ly+24)}"/>`;
+    o += `<text class="note ${Lr.ai?'ai':'hi'} fadein" style="--d:${d+1.1}s" x="${lx+22}" y="${ly+18}">${esc(Lr.name)}</text>`;
+    o += `<text class="note fadein" style="--d:${d+1.2}s" x="${lx+22}" y="${ly+38}">${esc(Lr.note)}</text>`;
+  });
+
+  // L0 — pods
+  for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++){
+    if ((i+j)%2) continue;
+    const [x,y] = at(L[4].y, i*.32, j*.32);
+    let hx=''; for(let k=0;k<6;k++){const a=Math.PI/3*k+Math.PI/6; hx+=(k?'L':'M')+pt(x+10*Math.cos(a), y+5.6*Math.sin(a));}
+    o += `<path class="pod draw" style="--d:${.4+(i+j+4)*.05}s" d="${hx}Z"/>`;
+  }
+  // L1 — private boundary + lock
+  { const k=.72, p=[at(L[3].y,-k,-k),at(L[3].y,k,-k),at(L[3].y,k,k),at(L[3].y,-k,k)];
+    o += `<path class="bound draw" style="--d:1.2s" d="M${p.map(q=>pt(...q)).join('L')}Z"/>`;
+    const [x,y]=at(L[3].y,0,0);
+    o += `<path class="ln fadein" style="--d:1.6s;stroke:var(--hi)" d="M${pt(x-8,y-2)}h16v12h-16zM${pt(x-5,y-2)}v-5a5 5 0 0 1 10 0v5"/>`;
+    o += `<text class="note sm hi fadein" style="--d:1.7s" x="${f(x)}" y="${f(y+26)}" text-anchor="middle">private boundary · no public egress</text>`; }
+  // L2 — three endpoints
+  const eps = [[-.55,.25,'AOAI'],[.05,-.45,'VERTEX'],[.45,.45,'BEDROCK']].map(([u,v,n])=>{
+    const [x,y]=at(L[2].y,u,v), s=16;
+    o += `<path class="ep fadein" style="--d:1.5s" d="M${pt(x,y-s/2)}L${pt(x+s,y)}L${pt(x,y+s/2)}L${pt(x-s,y)}Z"/>`;
+    o += `<text class="note sm fadein" style="--d:1.6s;fill:var(--ai2)" x="${f(x)}" y="${f(y+20)}" text-anchor="middle">${n}</text>`;
+    return [x,y]; });
+  // L3 — gateway hub + spokes
+  const [gx,gy] = at(L[1].y,0,0);
+  const spokes = [[-.6,.1],[.1,-.6],[.55,.5],[-.3,-.55],[.6,-.1]].map(([u,v])=>at(L[1].y,u,v));
+  spokes.forEach(([x,y],i)=>{ o += D(`M${pt(gx,gy)}L${pt(x,y)}`,'syn',1.6+i*.05); o += `<circle class="neu fadein" style="--d:1.8s" cx="${f(x)}" cy="${f(y)}" r="3"/>`; });
+  o += `<path class="ln fadein" style="--d:1.7s;stroke:var(--ai);filter:drop-shadow(0 0 4px var(--ai))" d="M${pt(gx,gy-10)}L${pt(gx+14,gy)}L${pt(gx,gy+10)}L${pt(gx-14,gy)}Z"/>`;
+  o += `<text class="note sm ai fadein" style="--d:1.9s" x="${f(gx)}" y="${f(gy+26)}" text-anchor="middle">gateway + guardrails</text>`;
+  // L4 — neural / agent net
+  const cols = [[-.7,[-.55,0,.55]],[-.05,[-.75,-.25,.25,.75]],[.6,[-.4,.4]]];
+  const nodes = cols.map(([u,vs])=>vs.map(v=>at(L[0].y,u,v)));
+  let syn='', fires='';
+  for(let c=0;c<nodes.length-1;c++) for(const a of nodes[c]) for(const b of nodes[c+1]) syn += `M${pt(...a)}L${pt(...b)}`;
+  o += D(syn,'syn',2);
+  nodes.flat().forEach(([x,y],i)=>{ o += `<circle class="neu fadein ${reduced?'':'pulse'}" style="--d:${2.1+i*.04}s;--pd:${i*.25}s;--r0:5.2" cx="${f(x)}" cy="${f(y)}" r="5.2"/>`; });
+  if(!reduced) nodes[0].forEach((a,i)=>nodes[1].forEach((b,j)=>{ if((i+j)%2) return; fires += `<path class="syn fire" style="--fd:${(i*4+j)*.35}s;stroke-width:1.6" d="M${pt(...a)}L${pt(...b)}"/>`; }));
+  o += fires;
+  // routes from L4 down to endpoints via gateway
+  const outN = nodes[2];
+  o += `<path class="route fadein" style="--d:2.4s" d="M${pt(...outN[0])}L${pt(gx,gy)}M${pt(...outN[1])}L${pt(gx,gy)}"/>`;
+  eps.forEach(([x,y],i)=>{ o += `<path id="r${i}" class="route fadein" style="--d:2.5s" d="M${pt(gx,gy)}L${pt(x,y)}"/>`; });
+  // vertical token flow from L0 to L4
+  o += `<path id="flow" class="ln2 fadein" style="--d:2s" d="M${cx},${L[4].y+h+th+10}L${cx},${L[0].y-h-26}"/>`;
+  o += `<path class="ln2 fadein" style="--d:2.2s" d="M40,${L[0].y} L40,${L[4].y} M32,${L[0].y} L48,${L[0].y} M32,${L[4].y} L48,${L[4].y}"/>`;
+  o += `<text class="note fadein" style="--d:2.3s" transform="translate(28 ${(L[0].y+L[4].y)/2}) rotate(-90)" text-anchor="middle">tokens flow ↑ · infrastructure reconciled ↓</text>`;
+  o += `<text class="note hi fadein" style="--d:2.4s" x="${cx}" y="${L[0].y-h-38}" text-anchor="middle">FIG. 1 — AI platform, exploded view</text>`;
+  if(!reduced){
+    for(let k=0;k<5;k++) o += `<circle class="tok ${k%2?'b':''}" r="3"><animateMotion dur="2.6s" begin="${2.6+k*.52}s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>`;
+    eps.forEach((_,i)=>{ o += `<circle class="tok b" r="2.4"><animateMotion dur="1.6s" begin="${3+i*.5}s" repeatCount="indefinite"><mpath href="#r${i}"/></animateMotion></circle>`; });
+  }
+  svg.innerHTML = o; prepDraw(svg);
+})();
+
+/* =========================================================
+ * FIG. 2 — the private inference line (transit map)
+ * ======================================================= */
+(function metro(){
+  const svg = $('#metro'), board = $('#board');
+  const ST = {
+    agent:    { x:90,  y:150, n:'Agent',            s:'agent mode · ops agents', lines:['inf','res'], cap:true,
+                d:'Where a request starts. Agent Mode and my ops agents call tools and models with workload identity, so there are no static keys to leak.' },
+    gateway:  { x:300, y:150, n:'AI Gateway',       s:'dedicated clusters',      lines:['inf','res','ctl'], cap:true,
+                d:'Dedicated AI-gateway clusters on the Kubernetes platform. They route each request to the right provider, and credentials never leave the zone. Change here for Argo CD.' },
+    guard:    { x:480, y:150, n:'Guardrails',       s:'policy · tracing',        lines:['inf','res','ctl'], cap:true,
+                d:'Bedrock guardrails managed as Crossplane composites, plus request tracing, so every call is checked and observable. Change here for Crossplane.' },
+    endpoint: { x:660, y:150, n:'Private Endpoint', s:'psc · privatelink · vpn', lines:['inf','res','ctl'], cap:true,
+                d:'Private Service Connect to Vertex AI, private connectivity to Azure OpenAI, and cross-cloud VPN. The design was chosen after costing HA VPN against interconnect. The public internet line ends here: it is closed. Change here for Terraform.' },
+    aoai:     { x:940, y:70,  n:'Azure OpenAI',     s:'terminus',  lines:['inf'], term:true, d:'Terminus for Agent Mode in customer private clouds on Azure.' },
+    vertex:   { x:940, y:150, n:'Vertex AI',        s:'terminus',  lines:['inf'], term:true, d:'Terminus reached over Private Service Connect.' },
+    bedrock:  { x:940, y:230, n:'Bedrock',          s:'terminus',  lines:['inf'], term:true, d:'Terminus with guardrails applied, managed as Crossplane composites.' },
+    tg:       { x:150, y:360, n:'Terragrunt',       s:'per-env config', lines:['ctl'], below:true, d:'Environment-specific configuration for each account and region, kept separate for non-prod and prod.' },
+    argo:     { x:300, y:360, n:'Argo CD',          s:'5 control planes', lines:['ctl'], below:true, d:'GitOps for about 30 clusters. It deploys the gateway clusters and everything around them.' },
+    xp:       { x:480, y:360, n:'Crossplane',       s:'composites',       lines:['ctl'], below:true, d:'Composites for guardrails, IAM roles and ElastiCache, so infrastructure is requested like any other Kubernetes resource.' },
+    tf:       { x:660, y:360, n:'Terraform',        s:'aws · azure · gcp', lines:['ctl'], below:true, d:'Shared modules, including more than 30 for Azure and GCP: private links, VPN, Transit Gateway and BYOK.' },
+  };
+  const LN = { inf:['Inference','var(--l-inf)'], res:['Response','var(--l-res)'], ctl:['Control plane','var(--l-ctl)'] };
+  const paths = {
+    aoai:    'M90,150 H740 L820,70 H940',
+    vertex:  'M90,150 H940',
+    bedrock: 'M90,150 H740 L820,230 H940',
+    res:     'M740,166 H90',
+    ctl:     'M120,360 H700',
+  };
+  let o = '';
+  o += `<rect class="zone" x="34" y="34" width="1056" height="262" rx="30"/>`;
+  o += `<text class="zl" x="58" y="60">ZONE P · PRIVATE LINK ONLY</text>`;
+  // closed public line
+  o += `<path class="ml pub" d="M660,136 V48"/>`;
+  o += `<g transform="translate(660 34)"><circle r="12" fill="var(--card)" stroke="#dc2626" stroke-width="3"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g>`;
+  o += `<text class="closed" x="682" y="38">PUBLIC INTERNET · LINE CLOSED</text>`;
+  // lines
+  o += `<path class="ml ctl" d="${paths.ctl}"/>`;
+  [300,480,660].forEach(x => o += `<path class="xfer" d="M${x},186 V340"/>`);
+  o += `<path class="ml res" d="${paths.res}"/>`;
+  ['aoai','vertex','bedrock'].forEach(k => o += `<path id="mp-${k}" class="ml inf" d="${paths[k]}"/>`);
+  o += `<path id="mp-res" d="${paths.res}" fill="none"/><path id="mp-ctl" d="M120,360 H700 H120" fill="none"/>`;
+  // trains
+  if (!reduced) {
+    ['aoai','vertex','bedrock'].forEach((k,i) => o += `<rect class="train inf" x="-11" y="-5" width="22" height="10" rx="5"><animateMotion dur="5.5s" begin="${i*1.6}s" repeatCount="indefinite" rotate="auto"><mpath href="#mp-${k}"/></animateMotion></rect>`);
+    [0,1.8].forEach(b => o += `<rect class="train res" x="-9" y="-4" width="18" height="8" rx="4"><animateMotion dur="3.6s" begin="${1+b}s" repeatCount="indefinite"><mpath href="#mp-res"/></animateMotion></rect>`);
+    o += `<rect class="train ctl" x="-9" y="-4" width="18" height="8" rx="4"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#mp-ctl"/></animateMotion></rect>`;
+  }
+  // stations
+  for (const [id, st] of Object.entries(ST)) {
+    const shape = st.cap ? `<rect class="dot" x="${st.x-12}" y="${st.y-13}" width="24" height="42" rx="12"/>` : `<circle class="dot" cx="${st.x}" cy="${st.y}" r="11"/>`;
+    let label;
+    if (st.term) label = `<text class="sn" x="${st.x+22}" y="${st.y+5}">${esc(st.n)}</text><text class="ss" x="${st.x+22}" y="${st.y+21}">${esc(st.s)}</text>`;
+    else if (st.below) label = `<text class="sn" x="${st.x}" y="${st.y+36}" text-anchor="middle">${esc(st.n)}</text><text class="ss" x="${st.x}" y="${st.y+52}" text-anchor="middle">${esc(st.s)}</text>`;
+    else label = `<text class="sn" x="${st.x}" y="${st.y-26}" text-anchor="middle">${esc(st.n)}</text><text class="ss" x="${st.x}" y="${st.y+50}" text-anchor="middle">${esc(st.s)}</text>`;
+    o += `<g class="st" data-id="${id}" tabindex="0" role="button" aria-label="${esc(st.n)} station">${shape}${label}</g>`;
+  }
+  svg.innerHTML = o;
+  function show(id){
+    const st = ST[id];
+    svg.querySelectorAll('.st').forEach(g => g.classList.toggle('on', g.dataset.id === id));
+    board.innerHTML = `<div><span class="bnow">now at</span><h3>${esc(st.n)}</h3></div><p>${esc(st.d)}</p>
+      <div class="lines">${st.lines.map(l => `<span style="background:${LN[l][1]}">${LN[l][0]}</span>`).join('')}</div>`;
+  }
+  svg.addEventListener('click', e => { const g = e.target.closest('.st'); if (g) show(g.dataset.id); });
+  svg.addEventListener('keydown', e => { const g = e.target.closest('.st'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.id); } });
+  show('gateway');
+})();
+
+/* =========================================================
+ * 01 — attention panel: scripted answers that stream with
+ *      illustrative attention arcs back to the query
+ * ======================================================= */
+const A = [
+  { q: 'What has Jibin built for AI?', k: /ai|llm|agent|model|openai|vertex|bedrock|gpt|claude|ml|inference/i,
+    hot: ['agent','openai','vertex','private','gateway','guardrails','crossplane','tracing','shipped','agents','owner'],
+    a: "For four quarters I was the directly responsible owner for Agent Mode's AI infrastructure. That meant private connectivity to Azure OpenAI, and to Vertex AI over Private Service Connect, dedicated AI gateway clusters, Bedrock guardrails managed through Crossplane, and LLM tracing. We shipped Agent Mode into customer private clouds on Azure.\nI also build agents that do platform toil: verified shift handoffs, a design challenger agent that checks proposals against past incidents, and an architect → planner → builder agent system." },
+  { q: 'How do models stay private?', k: /private|egress|network|link|psc|vpn|secure|security/i,
+    hot: ['never','public','gateway','guardrails','private','privatelink','vpn','keys','identity','rotation','boundary'],
+    a: "Model traffic never touches the public internet. Agents call a dedicated AI gateway inside the customer's cloud. Guardrails and tracing are applied there, and the request goes out over Private Service Connect, PrivateLink or cross-cloud VPN.\nKeys stay inside the boundary: workload identity, Key Vault with compare-and-swap rotation, and versioned secrets that hot-reload without restarts." },
+  { q: 'Why is he ready for staff?', k: /staff|principal|lead|senior|why|hire|level/i,
+    hot: ['scope','rfcs','direction','owning','programmes','leading','leverage','paved-road','reliability','mechanisms','toil'],
+    a: "Staff work is mostly about scope. Direction: RFCs on deploying reliably and securely, blue/green cluster upgrades, and the original private-cloud design. Programmes: owning AI infrastructure for four quarters, and leading the legacy → Kubernetes migration through to switching the old stack off.\nLeverage: paved-road charts used by about 89 production service groups, plus around 60 how-to guides. Reliability: incidents turned into lasting fixes." },
+  { q: 'What runs underneath?', k: /k8s|kube|cluster|eks|argo|helm|platform|parcel|deploy|terraform/i,
+    hot: ['eks','clusters','argo','terraform','terragrunt','parcels','paved','gateway','crossplane','kubernetes'],
+    a: "Underneath is the cloud9 Kubernetes platform: about 30 EKS clusters managed by 5 Argo CD control planes. Changes flow down from shared Terraform modules to Terragrunt environments, cluster foundations and per-cluster overrides, then Parcels, the YAML deployment layer used by about 89 production service groups.\nThe AI layers are built on the same paved road: gateway clusters, Crossplane composites and IAM presets." },
+  { q: "What's rolling out now?", k: /now|current|today|working|next/i,
+    hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','proposal','piloting','starting','flight'],
+    a: P.now.map(n => `${n.t} (${n.stage.toLowerCase()}): ${n.d}`).join('\n') },
+];
+const STOP = new Set('a an the is he his what how do does has have for of to in on and or it its jibin me my i you your about with are was be can that this which who why'.split(' '));
+const prompts = $('#prompts'), qrow = $('#qrow'), arow = $('#arow'), arcs = $('#arcs'), stage = $('#stage');
+prompts.innerHTML = A.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.q)}</button>`).join('');
+const clean = w => w.toLowerCase().replace(/[^a-z0-9/→-]/g,'');
+let busy = false, run = 0;
+
+function drawArcs(){
+  [...arcs.querySelectorAll('path,circle')].forEach(n => n.remove());
+  const box = stage.getBoundingClientRect();
+  const qs = [...qrow.querySelectorAll('.qt.k')], hs = [...arow.querySelectorAll('.t.hot')].slice(0, 12);
+  if (!qs.length || !hs.length) return;
+  let html = '';
+  hs.forEach((h,i) => {
+    const w = clean(h.textContent);
+    let qi = qs.findIndex(q => { const c = clean(q.textContent); return c.length > 1 && (w.startsWith(c.slice(0,4)) || c.startsWith(w.slice(0,4))); });
+    if (qi < 0) qi = i % qs.length;
+    const a = qs[qi].getBoundingClientRect(), b = h.getBoundingClientRect();
+    const x1 = a.left + a.width/2 - box.left, y1 = a.bottom - box.top, x2 = b.left + b.width/2 - box.left, y2 = b.top - box.top + 2;
+    const dy = Math.max(40, (y2 - y1) * .55);
+    html += `<path data-h="${i}" style="--d:${i*.06}s" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${x1.toFixed(1)},${(y1+dy).toFixed(1)} ${x2.toFixed(1)},${(y2-dy).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.5"/>`;
+    h.dataset.h = i;
+  });
+  arcs.insertAdjacentHTML('beforeend', html);
+  arcs.querySelectorAll('path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength())));
+}
+arow.addEventListener('pointerover', e => { const t = e.target.closest('.t.hot'); if (!t) return; t.classList.add('lit'); arcs.querySelector(`path[data-h="${t.dataset.h}"]`)?.classList.add('hot'); });
+arow.addEventListener('pointerout',  e => { const t = e.target.closest('.t.hot'); if (!t) return; t.classList.remove('lit'); arcs.querySelector(`path[data-h="${t.dataset.h}"]`)?.classList.remove('hot'); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawArcs, 120); });
+
+async function ask(q, item, btn){
+  const my = ++run; busy = true;
+  prompts.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+  [...arcs.querySelectorAll('path,circle')].forEach(n => n.remove());
+  const qw = q.split(/\s+/).filter(Boolean);
+  const qkeys = qw.map(clean).filter(w => w.length > 1 && !STOP.has(w));
+  qrow.innerHTML = '<span class="lbl">query</span>' + qw.map(w => `<span class="qt ${qkeys.includes(clean(w)) ? 'k' : ''}">${esc(w)}</span>`).join('');
+  $('#m-state').textContent = 'attending…'; $('#m-tok').textContent = '0';
+  arow.innerHTML = '<span class="lbl">response</span><span class="cursor"></span>';
+  await new Promise(r => setTimeout(r, reduced ? 0 : 550)); if (my !== run) return;
+  const text = item ? item.a : `No pre-written answer covers that yet. Try asking about AI infrastructure, private connectivity, Kubernetes, or staff scope. Or email ${P.links.email}.`;
+  const hot = item ? item.hot : ['email','ai','kubernetes','private'];
+  const toks = text.match(/\n|[^\s]+[ \t]*/g) || [];
+  $('#m-state').textContent = 'streaming';
+  const cur = arow.querySelector('.cursor'); let n = 0, hotCount = 0;
+  for (const tk of toks) {
+    if (my !== run) return;
+    if (tk === '\n') { cur.insertAdjacentHTML('beforebegin', '<br>'); continue; }
+    const c = clean(tk);
+    let w = 0, isHot = false;
+    if (hot.some(h => c.startsWith(h)) && hotCount < 12) { w = 1; isHot = true; hotCount++; }
+    else if (qkeys.some(k => k.length > 3 && c.startsWith(k.slice(0,4)))) w = .5;
+    else w = c.length > 6 ? .06 : 0;
+    const word = tk.trimEnd(), space = tk.slice(word.length);
+    cur.insertAdjacentHTML('beforebegin', `<span class="t ${isHot ? 'hot' : ''}" style="--w:${w}">${esc(word)}</span>${space}`);
+    $('#m-tok').textContent = ++n;
+    if (!reduced) await new Promise(r => setTimeout(r, 22 + Math.random() * 38));
+  }
+  cur.remove(); busy = false;
+  $('#m-state').textContent = `done · ${hotCount} high-attention tokens`;
+  drawArcs();
+}
+prompts.addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(A[b.dataset.i].q, A[b.dataset.i], b); });
+$('#ask').addEventListener('submit', e => {
+  e.preventDefault(); const q = $('#ask-q').value.trim(); if (!q) return; $('#ask-q').value = '';
+  ask(q, A.find(x => x.k.test(q)) || null, null);
+});
+
+/* =========================================================
+ * content from content.js
+ * ======================================================= */
+$('#pillars').innerHTML = P.pillars.map((p,i)=>`<article><span class="id">§3.${i+1}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join('');
+const work = [...P.work].sort((a,b)=>(b.tags.includes('ai'))-(a.tags.includes('ai')));
+$('#dwgs').innerHTML = work.map((w,i)=>{ const ai = w.tags.includes('ai'); return `<article class="dwg rv ${ai?'ai':''} ${i===0?'wide':''}">
+  <div class="bar"><span>DWG-${String(i+1).padStart(3,'0')}${ai?'<em>AI</em>':''}</span><b>${esc(w.role)}</b></div>
+  <div class="body"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><ul>${w.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="foot">${w.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></article>`; }).join('');
+$('#now').innerHTML = P.now.map(n=>`<div><span class="st">▲ ${esc(n.stage)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p><div class="gauge"><i style="width:${n.p*100}%"></i></div></div>`).join('');
+const J = P.journey;
+$('#rev').innerHTML = J.map((j,i)=>`<tr><td>${String.fromCharCode(65+J.length-1-i)}</td><td>${esc(j.when)}</td><td><b>${esc(j.t)} — ${esc(j.org)}</b><span>${esc(j.d)}${j.link?` <a href="${j.link}" target="_blank" rel="noopener">Read about Matrix ↗</a>`:''}</span></td></tr>`).join('');
+$('#notes').innerHTML = P.quotes.map((q,i)=>`<figure class="rv" data-n="NOTE ${i+1}"><blockquote>“${esc(q.q)}”</blockquote><figcaption><b>${esc(q.who)}</b> · ${esc(q.ctx)}</figcaption></figure>`).join('');
+$('#cbtns').innerHTML = `<a class="b fill" href="mailto:${P.links.email}">${esc(P.links.email)}</a>` + ['linkedin','github','medium'].map(k=>`<a class="b" href="${P.links[k]}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('#yr').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>reduced?el.classList.add('in'):io.observe(el));
+})();
+</script>
+</body>
+</html>

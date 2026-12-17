@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio design options</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c10;--panel:#14161c;--line:#252935;--text:#eef0f5;--muted:#9aa1b2;--accent:#59c2ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif;padding:48px 16px 80px}
+.wrap{width:min(1280px,100%);margin:0 auto}
+h1{font-size:36px;margin:0 0 8px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:720px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:22px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--accent);transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.k{font:12px "JetBrains Mono",monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+h2{margin:0;font-size:21px}
+.body p{margin:0;color:var(--muted);font-size:14.5px}
+.tr{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:auto}
+.tr b{color:var(--text);font-weight:600}
+.open{display:inline-block;margin-top:12px;color:var(--bg);background:var(--accent);padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;align-self:flex-start}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Portfolio: design options</h1>
+  <p class="lede">Five directions with the same content. Options B to E read from <code>designs/content.js</code>, so the chosen one can replace <code>website/</code> without rewriting copy. Click a card to open it full size.</p>
+  <div class="grid" id="grid"></div>
+</div>
+<script>
+const opts = [
+  { f:'../website/index.html', k:'A · current', n:'Control Plane', d:'Dark platform-engineering look: a live cluster mesh, a typing kubectl terminal, and an interactive layer explorer.', o:'Balanced: credible to infra and AI audiences', t:'Less distinctive than the bolder options' },
+  { f:'blueprint-ai.html', k:'C+ · new', n:'Blueprint × AI', d:'The Blueprint sheet redrawn around AI infrastructure. It has an exploded view of the stack (agents, gateway, model endpoints, private connectivity, Kubernetes) with tokens flowing through it, an animated inference-request-path figure, and a "query the drawings" panel that streams scripted answers.', o:'Architecture credibility plus a clear AI-infrastructure identity', t:'Longer page, and the AI framing leads ahead of the wider platform work' },
+  { f:'neural.html', k:'B · screams AI', n:'Neural', d:'Aurora gradients, a neural-net hero with signals moving through it, a scripted "ask about Jibin" box that streams its answer, a skill embedding-space plot, and the career shown as a training run.', o:'Signals AI infrastructure first', t:'Loud, and could date quickly. The ask box is scripted and says so on the page' },
+  { f:'blueprint.html', k:'C', n:'Blueprint', d:'An engineering drawing sheet: an exploded isometric view of the platform that draws itself, a title block, work as numbered drawings, and the career as a revision table.', o:'Shows architecture and systems thinking', t:'Plays down the AI angle' },
+  { f:'editorial.html', k:'D', n:'Editorial', d:'Light, magazine-style serif layout with an animated hexagonal lattice, numbered sections, and an expandable index of work.', o:'Gravitas and readability, the most "staff"-feeling', t:'The quietest option, with little K8s or AI imagery' },
+  { f:'console.html', k:'E', n:'Console', d:'A full-screen terminal UI for clusters: keyboard navigation (1–6, j/k, enter, :commands, / filter), describe views and an event ticker.', o:'Memorable and fun for engineers', t:'Less scannable for recruiters, though rows can also be clicked' },
+];
+const g = document.getElementById('grid');
+g.innerHTML = opts.map(o => `<a class="opt" href="${o.f}" style="color:inherit;text-decoration:none">
+  <div class="thumb"><iframe src="${o.f}" loading="lazy" tabindex="-1" aria-hidden="true" title=""></iframe></div>
+  <div class="body"><span class="k">${o.k}</span><h2>${o.n}</h2><p>${o.d}</p>
+  <div class="tr"><b>Optimises for:</b> ${o.o}<br><b>Trade-off:</b> ${o.t}</div></div></a>`).join('');
+function fit(){ document.querySelectorAll('.thumb').forEach(t => { t.querySelector('iframe').style.transform = `scale(${t.clientWidth/1440})`; }); }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

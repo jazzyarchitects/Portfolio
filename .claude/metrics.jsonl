@@ -1,0 +1,4 @@
+{"event":"session_end","timestamp":"2026-12-04T10:17:28Z","input_tokens":224,"output_tokens":250723,"cache_creation_tokens":414628,"cache_read_tokens":17185681,"estimated_cost_usd":52.3604,"commits":0,"hook_blocks":0,"hook_warns":0}
+{"event":"session_end","timestamp":"2026-12-04T10:23:19Z","input_tokens":288,"output_tokens":328154,"cache_creation_tokens":527637,"cache_read_tokens":24618900,"estimated_cost_usd":71.4374,"commits":0,"hook_blocks":0,"hook_warns":0}
+{"event":"session_end","timestamp":"2026-12-04T10:25:55Z","input_tokens":336,"output_tokens":350862,"cache_creation_tokens":564446,"cache_read_tokens":30516615,"estimated_cost_usd":82.6780,"commits":0,"hook_blocks":0,"hook_warns":0}
+{"event":"session_end","timestamp":"2026-12-04T10:26:51Z","input_tokens":366,"output_tokens":362281,"cache_creation_tokens":577738,"cache_read_tokens":33756419,"estimated_cost_usd":88.6438,"commits":0,"hook_blocks":0,"hook_warns":0}
