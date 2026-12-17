@@ -98,6 +98,19 @@ window.PORTFOLIO = {
       stack: ["Vault", "ESO", "OIDC", "Runbooks"],
     },
     {
+      id: "pqc",
+      t: "Post-quantum transport, hop by hop",
+      tags: ["sec", "cloud"],
+      role: "Author · proposal",
+      d: "Harvest-now, decrypt-later puts long-lived customer secrets at risk today, and NIST retires classical key exchange after 2030. Mapped every TLS and IPsec handshake the platform operates, from edge and mesh to data stores, Vault and cross-cloud VPNs, and proposed moving each one to hybrid ML-KEM.",
+      pts: [
+        "Hop-by-hop map ranked by exposure and effort",
+        "Phased plan: discover, edges, mesh, runtimes, data plane, enforce",
+        "Success = negotiated, not configured: measured per hop",
+      ],
+      stack: ["X25519MLKEM768", "TLS 1.3", "IKEv2", "Istio", "ALB/NLB", "ML-DSA (later)"],
+    },
+    {
       id: "gateway",
       t: "Secrets gateway for sovereign clouds",
       tags: ["sec", "cloud"],

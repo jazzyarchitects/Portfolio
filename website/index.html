@@ -183,35 +183,6 @@ svg.dw{width:100%;height:auto;overflow:visible}
 .ask button{all:unset;cursor:pointer;width:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ai),var(--ai2));color:#fff;font-size:18px}
 .ask button:focus-visible{outline:2px solid var(--ai2);outline-offset:2px}
 
-/* ---------- 02 · transit map (not blueprint) ---------- */
-.metro{--l-inf:#7c3aed;--l-res:#0891b2;--l-ctl:#d97706;--l-pub:#a3a3a3;--zone:rgba(124,58,237,.055);--zone-line:rgba(124,58,237,.35);--st-fill:#fff;--st-line:#0f2a55;
-  border-radius:24px;background:var(--card);border:1px solid var(--glass-line);padding:22px 22px 0;overflow:hidden;box-shadow:0 30px 70px -50px rgba(15,42,85,.6)}
-.metro-scroll{overflow-x:auto;margin:0 -6px}
-.metro svg{display:block;width:100%;min-width:760px;height:auto}
-.ml{fill:none;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
-.ml.inf{stroke:var(--l-inf)}.ml.res{stroke:var(--l-res)}.ml.ctl{stroke:var(--l-ctl)}
-.ml.pub{stroke:var(--l-pub);stroke-dasharray:2 14;stroke-width:7;opacity:.7}
-.xfer{fill:none;stroke:var(--st-line);stroke-width:3;opacity:.28;stroke-dasharray:1 7;stroke-linecap:round}
-.zone{fill:var(--zone);stroke:var(--zone-line);stroke-width:1.2;stroke-dasharray:6 6}
-.zl{font:600 11px var(--mono);letter-spacing:.14em;fill:var(--l-inf)}
-.st{cursor:pointer;outline:none}
-.st .dot{fill:var(--st-fill);stroke:var(--st-line);stroke-width:3.5;transition:stroke-width .2s}
-.st:hover .dot,.st:focus-visible .dot{stroke-width:5.5}
-.st.on .dot{fill:var(--hi);stroke:var(--st-line)}
-.sn{font:700 14px var(--sans);fill:var(--ink);letter-spacing:.02em;text-transform:uppercase}
-.ss{font:11px var(--mono);fill:var(--ink3)}
-.train{stroke:var(--st-fill);stroke-width:2}
-.train.inf{fill:var(--l-inf)}.train.res{fill:var(--l-res)}.train.ctl{fill:var(--l-ctl)}
-.closed{font:600 11px var(--mono);fill:#dc2626;letter-spacing:.08em}
-.board{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin:16px -22px 0;padding:18px 26px;background:#0b0d12;color:#ffcc66;font-family:var(--mono)}
-.board .bnow{all:unset;font-size:11px;letter-spacing:.16em;color:#7a6a45;text-transform:uppercase;display:block}
-.board h3{font:600 22px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#ffcc66;text-shadow:0 0 12px rgba(255,204,102,.45);margin-top:4px}
-.board p{color:#e8dcc0;font-size:13.5px;line-height:1.6;max-width:720px}
-.board .lines{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.board .lines span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;color:#0b0d12;font-weight:600}
-.mkey{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 4px 16px;font:12px var(--sans);color:var(--ink2)}
-.mkey span{display:inline-flex;align-items:center;gap:8px}
-.mkey i{width:26px;height:6px;border-radius:3px;display:inline-block}
 
 /* pillars, drawings, revisions, notes, now */
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3)}
@@ -278,7 +249,6 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
   .pillars,.now{grid-template-columns:1fr 1fr}.pillars article:nth-child(2),.now div:nth-child(2){border-right:0}
   .pillars article:nth-child(-n+2),.now div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
   .dwgs,.notes{grid-template-columns:1fr}.dwg.wide{grid-column:auto}
-  .board{grid-template-columns:1fr}.board .lines{justify-content:flex-start}
   .arow{font-size:16px}
 }
 @media(max-width:640px){
@@ -317,8 +287,6 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
   .paper .dwg.ai:hover{box-shadow:6px 6px 0 var(--ai2)}
   .paper .dwg.ai .bar{background:linear-gradient(90deg,#13305e,#3b1d7a)}
   .paper{--glass:rgba(11,16,28,.94);--glass-line:rgba(159,190,255,.14)}
-  .metro{--l-inf:#b392ff;--l-res:#5ee0f5;--l-ctl:#ffb84d;--l-pub:#6b7280;--zone:rgba(179,146,255,.06);--zone-line:rgba(179,146,255,.35);--st-fill:#0a0f19;--st-line:#e6edf7;box-shadow:none}
-  .board{background:#05070b}
   .t.hot.lit{color:#0a0f19}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.fadein{opacity:1}.rv{opacity:1;transform:none}}
@@ -329,7 +297,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 <div class="frame" id="top">
   <header class="top">
     <a class="logo" href="#top"><b>JM</b> Jibin Mathews <i>AI·INFRA</i></a>
-    <nav><a href="#s1">01 Query</a><a href="#s2">02 Request path</a><a href="#s4">04 Drawings</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#s1">01 Query</a><a href="#s4">03 Drawings</a><a href="#contact">Contact</a></nav>
   </header>
 
   <section class="hero">
@@ -354,7 +322,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
     <div><span>Scale</span>1 : 30 clusters</div>
     <div><span>Org</span>Postman</div>
     <div><span>Classification</span><b class="ai">Private link only</b></div>
-    <div><span>Sheet</span>00 / 06</div>
+    <div><span>Sheet</span>00 / 05</div>
   </div>
 </div>
 </div>
@@ -363,7 +331,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 
 <main class="wrap">
   <section class="sheet" id="s1">
-    <div class="sh-head rv"><span class="sh-num ai">01</span><div><h2>Ask, and watch it attend</h2><p>Sheet 01 of 06 · answers stream token by token, and the lines show which words in your question each highlighted answer word links to · scripted, no model is called</p></div></div>
+    <div class="sh-head rv"><span class="sh-num ai">01</span><div><h2>Ask, and watch it attend</h2><p>Sheet 01 of 05 · answers stream token by token, and the lines show which words in your question each highlighted answer word links to · scripted, no model is called</p></div></div>
     <div class="attn rv"><div class="attn-in">
       <div class="prompts" id="prompts" role="group" aria-label="Suggested questions"></div>
       <div class="stage" id="stage">
@@ -376,37 +344,29 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
     </div></div>
   </section>
 
-  <section class="sheet" id="s2">
-    <div class="sh-head rv"><span class="sh-num ai">02</span><div><h2>The private inference line</h2><p>Sheet 02 of 06 · fig. 2 · how an agent request reaches a model, drawn as a transit map · select a station</p></div></div>
-    <div class="metro rv">
-      <div class="metro-scroll"><svg id="metro" viewBox="0 0 1120 430" role="img" aria-label="Transit map: the inference line runs agent, AI gateway, guardrails, private endpoint, then branches to Azure OpenAI, Vertex AI and Bedrock, all inside a private zone. A response line runs back, and a control-plane line below connects Terragrunt, Argo CD, Crossplane and Terraform. The public internet line is closed."></svg></div>
-      <div class="mkey"><span><i style="background:var(--l-inf)"></i>Inference line · request</span><span><i style="background:var(--l-res)"></i>Response line · streamed tokens</span><span><i style="background:var(--l-ctl)"></i>Control-plane line · IaC & GitOps</span><span><i style="background:var(--l-pub);opacity:.6"></i>Public internet · closed</span></div>
-      <div class="board" id="board" aria-live="polite"></div>
-    </div>
-  </section>
 
   <section class="sheet" id="s3">
-    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Scope of work</h2><p>Sheet 03 of 06 · staff-level responsibilities</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">02</span><div><h2>Scope of work</h2><p>Sheet 02 of 05 · staff-level responsibilities</p></div></div>
     <div class="pillars rv" id="pillars"></div>
   </section>
 
   <section class="sheet" id="s4">
-    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Drawings</h2><p>Sheet 04 of 06 · selected work · AI infrastructure first</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Drawings</h2><p>Sheet 03 of 05 · selected work · AI infrastructure first</p></div></div>
     <div class="dwgs" id="dwgs"></div>
   </section>
 
   <section class="sheet">
-    <div class="sh-head rv"><span class="sh-num">04b</span><div><h2>Under construction</h2><p>Work in progress</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">03b</span><div><h2>Under construction</h2><p>Work in progress</p></div></div>
     <div class="now rv" id="now"></div>
   </section>
 
   <section class="sheet" id="s5">
-    <div class="sh-head rv"><span class="sh-num">05</span><div><h2>Revision history</h2><p>Sheet 05 of 06 · career</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Revision history</h2><p>Sheet 04 of 05 · career</p></div></div>
     <table class="rev rv"><thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead><tbody id="rev"></tbody></table>
   </section>
 
   <section class="sheet">
-    <div class="sh-head rv"><span class="sh-num">06</span><div><h2>Reviewer notes</h2><p>Sheet 06 of 06 · recommendations</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">05</span><div><h2>Reviewer notes</h2><p>Sheet 05 of 05 · recommendations</p></div></div>
     <div class="notes" id="notes"></div>
   </section>
 
@@ -510,72 +470,6 @@ const prepDraw = svg => svg.querySelectorAll('.draw').forEach(p => p.style.setPr
 /* =========================================================
  * FIG. 2 — the private inference line (transit map)
  * ======================================================= */
-(function metro(){
-  const svg = $('#metro'), board = $('#board');
-  const ST = {
-    agent:    { x:90,  y:150, n:'Agent',            s:'agent mode · ops agents', lines:['inf','res'], cap:true,
-                d:'Where a request starts. Agent Mode and my ops agents call tools and models with workload identity, so there are no static keys to leak.' },
-    gateway:  { x:300, y:150, n:'AI Gateway',       s:'dedicated clusters',      lines:['inf','res','ctl'], cap:true,
-                d:'Dedicated AI-gateway clusters on the Kubernetes platform. They route each request to the right provider, and credentials never leave the zone. Change here for Argo CD.' },
-    guard:    { x:480, y:150, n:'Guardrails',       s:'policy · tracing',        lines:['inf','res','ctl'], cap:true,
-                d:'Bedrock guardrails managed as Crossplane composites, plus request tracing, so every call is checked and observable. Change here for Crossplane.' },
-    endpoint: { x:660, y:150, n:'Private Endpoint', s:'psc · privatelink · vpn', lines:['inf','res','ctl'], cap:true,
-                d:'Private Service Connect to Vertex AI, private connectivity to Azure OpenAI, and cross-cloud VPN. The design was chosen after costing HA VPN against interconnect. The public internet line ends here: it is closed. Change here for Terraform.' },
-    aoai:     { x:940, y:70,  n:'Azure OpenAI',     s:'terminus',  lines:['inf'], term:true, d:'Terminus for Agent Mode in customer private clouds on Azure.' },
-    vertex:   { x:940, y:150, n:'Vertex AI',        s:'terminus',  lines:['inf'], term:true, d:'Terminus reached over Private Service Connect.' },
-    bedrock:  { x:940, y:230, n:'Bedrock',          s:'terminus',  lines:['inf'], term:true, d:'Terminus with guardrails applied, managed as Crossplane composites.' },
-    tg:       { x:150, y:360, n:'Terragrunt',       s:'per-env config', lines:['ctl'], below:true, d:'Environment-specific configuration for each account and region, kept separate for non-prod and prod.' },
-    argo:     { x:300, y:360, n:'Argo CD',          s:'5 control planes', lines:['ctl'], below:true, d:'GitOps for about 30 clusters. It deploys the gateway clusters and everything around them.' },
-    xp:       { x:480, y:360, n:'Crossplane',       s:'composites',       lines:['ctl'], below:true, d:'Composites for guardrails, IAM roles and ElastiCache, so infrastructure is requested like any other Kubernetes resource.' },
-    tf:       { x:660, y:360, n:'Terraform',        s:'aws · azure · gcp', lines:['ctl'], below:true, d:'Shared modules, including more than 30 for Azure and GCP: private links, VPN, Transit Gateway and BYOK.' },
-  };
-  const LN = { inf:['Inference','var(--l-inf)'], res:['Response','var(--l-res)'], ctl:['Control plane','var(--l-ctl)'] };
-  const paths = {
-    aoai:    'M90,150 H740 L820,70 H940',
-    vertex:  'M90,150 H940',
-    bedrock: 'M90,150 H740 L820,230 H940',
-    res:     'M740,166 H90',
-    ctl:     'M120,360 H700',
-  };
-  let o = '';
-  o += `<rect class="zone" x="34" y="34" width="1056" height="262" rx="30"/>`;
-  o += `<text class="zl" x="58" y="60">ZONE P · PRIVATE LINK ONLY</text>`;
-  // closed public line
-  o += `<path class="ml pub" d="M660,136 V48"/>`;
-  o += `<g transform="translate(660 34)"><circle r="12" fill="var(--card)" stroke="#dc2626" stroke-width="3"/><path d="M-6,-6 L6,6 M6,-6 L-6,6" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g>`;
-  o += `<text class="closed" x="682" y="38">PUBLIC INTERNET · LINE CLOSED</text>`;
-  // lines
-  o += `<path class="ml ctl" d="${paths.ctl}"/>`;
-  [300,480,660].forEach(x => o += `<path class="xfer" d="M${x},186 V340"/>`);
-  o += `<path class="ml res" d="${paths.res}"/>`;
-  ['aoai','vertex','bedrock'].forEach(k => o += `<path id="mp-${k}" class="ml inf" d="${paths[k]}"/>`);
-  o += `<path id="mp-res" d="${paths.res}" fill="none"/><path id="mp-ctl" d="M120,360 H700 H120" fill="none"/>`;
-  // trains
-  if (!reduced) {
-    ['aoai','vertex','bedrock'].forEach((k,i) => o += `<rect class="train inf" x="-11" y="-5" width="22" height="10" rx="5"><animateMotion dur="5.5s" begin="${i*1.6}s" repeatCount="indefinite" rotate="auto"><mpath href="#mp-${k}"/></animateMotion></rect>`);
-    [0,1.8].forEach(b => o += `<rect class="train res" x="-9" y="-4" width="18" height="8" rx="4"><animateMotion dur="3.6s" begin="${1+b}s" repeatCount="indefinite"><mpath href="#mp-res"/></animateMotion></rect>`);
-    o += `<rect class="train ctl" x="-9" y="-4" width="18" height="8" rx="4"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#mp-ctl"/></animateMotion></rect>`;
-  }
-  // stations
-  for (const [id, st] of Object.entries(ST)) {
-    const shape = st.cap ? `<rect class="dot" x="${st.x-12}" y="${st.y-13}" width="24" height="42" rx="12"/>` : `<circle class="dot" cx="${st.x}" cy="${st.y}" r="11"/>`;
-    let label;
-    if (st.term) label = `<text class="sn" x="${st.x+22}" y="${st.y+5}">${esc(st.n)}</text><text class="ss" x="${st.x+22}" y="${st.y+21}">${esc(st.s)}</text>`;
-    else if (st.below) label = `<text class="sn" x="${st.x}" y="${st.y+36}" text-anchor="middle">${esc(st.n)}</text><text class="ss" x="${st.x}" y="${st.y+52}" text-anchor="middle">${esc(st.s)}</text>`;
-    else label = `<text class="sn" x="${st.x}" y="${st.y-26}" text-anchor="middle">${esc(st.n)}</text><text class="ss" x="${st.x}" y="${st.y+50}" text-anchor="middle">${esc(st.s)}</text>`;
-    o += `<g class="st" data-id="${id}" tabindex="0" role="button" aria-label="${esc(st.n)} station">${shape}${label}</g>`;
-  }
-  svg.innerHTML = o;
-  function show(id){
-    const st = ST[id];
-    svg.querySelectorAll('.st').forEach(g => g.classList.toggle('on', g.dataset.id === id));
-    board.innerHTML = `<div><span class="bnow">now at</span><h3>${esc(st.n)}</h3></div><p>${esc(st.d)}</p>
-      <div class="lines">${st.lines.map(l => `<span style="background:${LN[l][1]}">${LN[l][0]}</span>`).join('')}</div>`;
-  }
-  svg.addEventListener('click', e => { const g = e.target.closest('.st'); if (g) show(g.dataset.id); });
-  svg.addEventListener('keydown', e => { const g = e.target.closest('.st'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.id); } });
-  show('gateway');
-})();
 
 /* =========================================================
  * 01 — attention panel: scripted answers that stream with
@@ -594,6 +488,9 @@ const A = [
   { q: 'What runs underneath?', k: /k8s|kube|cluster|eks|argo|helm|platform|parcel|deploy|terraform/i,
     hot: ['eks','clusters','argo','terraform','terragrunt','parcels','paved','gateway','crossplane','kubernetes'],
     a: "Underneath is the cloud9 Kubernetes platform: about 30 EKS clusters managed by 5 Argo CD control planes. Changes flow down from shared Terraform modules to Terragrunt environments, cluster foundations and per-cluster overrides, then Parcels, the YAML deployment layer used by about 89 production service groups.\nThe AI layers are built on the same paved road: gateway clusters, Crossplane composites and IAM presets." },
+  { q: 'Is the platform quantum-safe?', k: /quantum|pqc|ml-kem|kyber|tls|crypto|harvest|cipher/i,
+    hot: ['harvest','decrypt','secrets','2030','every','hybrid','ml-kem','negotiated','enforce','signatures'],
+    a: "That's the plan I'm proposing. Customers route secrets and live API traffic through the platform, and harvest-now, decrypt-later means traffic recorded today can be read once quantum computers arrive. NIST retires classical key exchange after 2030.\nThe proposal maps every TLS and IPsec handshake we operate and moves each one to hybrid ML-KEM, starting with the most exposed hops: config and version bumps first, upgrades later. Success is measured as negotiated, not configured. Then we enforce it where we own both ends. Post-quantum signatures come in a later phase." },
   { q: "What's rolling out now?", k: /now|current|today|working|next/i,
     hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','proposal','piloting','starting','flight'],
     a: P.now.map(n => `${n.t} (${n.stage.toLowerCase()}): ${n.d}`).join('\n') },
