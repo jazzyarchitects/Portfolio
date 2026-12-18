@@ -1,8 +1,26 @@
 name: Update portfolio
+
 on:
   push:
-    branches:
-      - release
+    branches: [master]
+    paths:
+      - "website/**"
+      - ".github/workflows/update-site.yaml"
+  workflow_dispatch:
+
+# id-token: write lets the job request a GitHub OIDC token to assume the AWS role.
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-south-1
+  AWS_ROLE_ARN: arn:aws:iam::591882575573:role/portfolio-github-action
+  S3_BUCKET: www.jibinmathews.in
 
 jobs:
   upload:
@@ -10,30 +28,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v1
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
 
-      - name: Setup AWS Cli
-        uses: chrislennon/action-aws-cli@v1.1
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
-      - name: Check Bucket
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ap-south-1
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-        run: aws s3 ls "s3://$AWS_S3_BUCKET"
+      - name: Check bucket
+        run: aws s3 ls "s3://${S3_BUCKET}"
 
-
+      # No --delete: the bucket also holds legacy content outside website/.
       - name: Upload
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ap-south-1
-          AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
-        run: aws s3 cp "${GITHUB_WORKSPACE}/website/" "s3://${AWS_S3_BUCKET}" --recursive
-
+        run: aws s3 sync website/ "s3://${S3_BUCKET}"
 
   clear-cache:
     needs: upload
@@ -44,16 +54,15 @@ jobs:
         env:
           CLOUDFLARE_AUTH: ${{ secrets.CLOUDFLARE_AUTH }}
         run: |
-          curl -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify" \
+          curl -fsS -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify" \
             -H "Authorization: Bearer ${CLOUDFLARE_AUTH}" \
             -H "Content-Type:application/json"
       - name: Purge
         env:
           CLOUDFLARE_AUTH: ${{ secrets.CLOUDFLARE_AUTH }}
-          CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
           CLOUDFLARE_ZONE: ${{ secrets.CLOUDFLARE_ZONE }}
         run: |
-          curl -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE}/purge_cache" \
+          curl -fsS -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE}/purge_cache" \
             -H "Authorization: Bearer ${CLOUDFLARE_AUTH}" \
             -H "Content-Type: application/json" \
             --data '{"purge_everything":true}'
