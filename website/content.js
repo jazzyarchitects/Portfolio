@@ -191,16 +191,22 @@ window.PORTFOLIO = {
   ],
   journey: [
     {
-      when: "2022 — now",
+      when: "Apr 2024 — now",
+      t: "Senior Engineer, Cloud Platform",
+      org: "Postman",
+      d: "Back to hands-on engineering by choice after two years in management. I run and evolve the multi-cluster EKS platform (Terraform, Terragrunt, Argo CD), build self-serve deployment tooling, turned risky credential rotation into a self-serve procedure, drive supply-chain vulnerability fixes across many repos, and build AI-assisted tooling for repeatable platform work.",
+    },
+    {
+      when: "2022 — 2024",
       t: "Engineering Manager, Cloud Platform",
       org: "Postman",
-      d: "Lead a six-person platform team and stay hands-on: the cloud9 Kubernetes platform, multi-cloud private-cloud delivery, and Agent Mode's AI infrastructure.",
+      d: "Led a team of six engineers owning the compute platform, the Kubernetes fleet and internal developer tooling. Cut deployment time for every service by 93%, brought Kubernetes onboarding down from 3 days to 15 minutes, migrated the Akita acquisition's infrastructure into Postman, and got legacy deployments to a 96% success rate ahead of the Postman v10 launch.",
     },
     {
       when: "2021 — 2022",
       t: "Technical Lead, Server Foundation",
       org: "Postman",
-      d: "Built shared infrastructure for service teams, including Matrix, Postman's internal tool for working with microservices.",
+      d: "Built shared infrastructure for service teams, including Matrix, Postman's internal tool for working with microservices, which became the standard way to test and debug services. Added a secondary APM that cut New Relic ingestion costs by about 25%.",
       link: "https://blog.postman.com/matrix-postman-internal-tool-microservices/",
     },
     {
@@ -233,6 +239,12 @@ window.PORTFOLIO = {
       org: "IIT (ISM) Dhanbad",
       d: "",
     },
+    {
+      when: "2015",
+      t: "Mobile Application Developer",
+      org: "Scribbler Notebooks",
+      d: "Built the company's Android app end to end, with a Node.js and MongoDB backend.",
+    },
   ],
   quotes: [
     {
@@ -251,7 +263,7 @@ window.PORTFOLIO = {
       ctx: "CTO at CoverSure, managed Jibin at RentoMojo",
     },
   ],
-  // Sheet 03c: how I multiply myself with Claude Code.
+  // "How I work" section: how I multiply myself with Claude Code.
   // Counts come from ~/.claude (commands and session transcripts).
   crew: {
     pitch:
