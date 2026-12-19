@@ -267,7 +267,60 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
   .path{padding:16px 8px 12px;overflow-x:auto}
   .path svg{min-width:640px}
 }
-/* ================= dark mode (follows system theme) =================
+
+/* ---------- 03c · pit crew ---------- */
+.crew-pitch{font-size:19px;color:var(--ink2);max-width:760px;margin-bottom:30px}
+.crew-stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink3);background:var(--card);margin-bottom:42px}
+.crew-stats div{padding:14px 18px;border-right:1px solid var(--ink3)}.crew-stats div:last-child{border:0}
+.crew-stats dt{font:10.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.crew-stats dd{margin:2px 0 0;font:600 26px var(--mono);color:var(--ai)}
+.crew-h{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hi);margin:0 0 14px}
+.crew-h span{color:var(--ink3)}
+.line{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-bottom:14px}
+.line button{all:unset;cursor:pointer;flex:1 1 120px;border:1.5px solid var(--ink);background:var(--card);padding:12px 14px;position:relative;transition:.2s;min-width:0}
+.line button+button{margin-left:22px}
+.line button+button::before{content:"→";position:absolute;left:-19px;top:50%;translate:0 -50%;font:14px var(--mono);color:var(--ink3)}
+.line button.side{flex:1 1 100%;border-style:dashed;margin:24px 0 0;text-align:center}
+.line button.side::before{content:"⇅ on call to every station";left:50%;top:-20px;translate:-50% 0;font-size:10.5px;white-space:nowrap;text-transform:uppercase;letter-spacing:.1em}
+.line button b{display:block;font:600 13px var(--mono);color:var(--ai)}
+.line button span{display:block;font-size:15px;text-transform:uppercase;font-weight:600;margin-top:2px}
+.line button:hover,.line button:focus-visible{transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--ai2)}
+.line button.on{background:var(--ink);color:var(--paper)}.line button.on b{color:var(--paper);opacity:.75}
+.line button.lit{box-shadow:0 0 0 2px var(--ai),0 0 22px -4px var(--aiglow)}
+.term{border:1.5px solid var(--ink);background:#0b1426;color:#d6e4ff;font:13.5px/1.6 var(--mono);padding:16px 18px;min-height:132px;margin-bottom:48px;position:relative}
+.term::before{content:"● ● ●  ~/.claude/commands";display:block;font-size:10.5px;letter-spacing:.12em;color:rgba(214,228,255,.4);margin-bottom:10px}
+.term .p{color:#ffd166}.term .c{color:#9ff3ff}.term .m{color:rgba(214,228,255,.5)}
+.term .cur{display:inline-block;width:8px;height:15px;background:#9ff3ff;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.gadgets{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3);background:var(--card);margin-bottom:48px}
+.gadgets div{padding:20px;border-right:1px solid var(--ink3)}.gadgets div:last-child{border:0}
+.gadgets .k{font:11px var(--mono);color:var(--hi);text-transform:uppercase}
+.gadgets h3{font-size:19px;text-transform:uppercase;margin:6px 0 8px}
+.gadgets p{font-size:14.5px;color:var(--ink2)}
+.clock{position:relative;border:1px solid var(--ink3);background:var(--card);padding:62px 24px 50px;margin-bottom:28px}
+.clock .axis{position:relative;height:2px;background:var(--ink3)}
+.clock .tick{position:absolute;top:8px;translate:-50% 0;font:10.5px var(--mono);color:var(--ink3)}
+.clock .tick::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:8px;background:var(--ink3)}
+.clock .ev{position:absolute;bottom:4px;translate:-50% 0;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ai);cursor:help;padding:0}
+.clock .ev:hover,.clock .ev:focus-visible,.clock .ev.on{background:var(--ai);box-shadow:0 0 14px var(--aiglow)}
+.clock .here{position:absolute;bottom:-6px;width:2px;height:34px;background:var(--hi);translate:-50% 0}
+.clock .here::after{content:"you are here";position:absolute;top:calc(100% + 18px);left:50%;translate:-50% 0;font:10px var(--mono);color:var(--hi);white-space:nowrap;text-transform:uppercase}
+.clock .cap{position:absolute;top:16px;left:24px;right:24px;font:13px var(--mono);color:var(--ink2);min-height:1.6em}
+.clock .cap b{color:var(--ai)}
+.crew-rule{border:1px dashed var(--ink2);padding:18px 22px;font-size:16.5px;position:relative}
+.crew-rule::before{content:"HOUSE RULE";position:absolute;top:-10px;left:14px;background:var(--paper);padding:0 8px;font:11px var(--mono);color:var(--hi)}
+@media(max-width:980px){
+  .crew-stats{grid-template-columns:repeat(3,1fr)}.crew-stats div:nth-child(3){border-right:0}.crew-stats div:nth-child(-n+3){border-bottom:1px solid var(--ink3)}
+    .gadgets{grid-template-columns:1fr 1fr}.gadgets div:nth-child(2){border-right:0}.gadgets div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+  .line{flex-direction:column;gap:22px}.line button{flex:none}.line button+button,.line button.side{margin-left:0}
+  .line button+button::before{content:"↓";left:50%;top:-20px;translate:-50% 0}.line button.side{flex:auto;margin-top:0}
+}
+@media(max-width:640px){
+  .crew-stats{grid-template-columns:1fr 1fr}.crew-stats div{border-right:0!important;border-bottom:1px solid var(--ink3)}.crew-stats div:nth-child(odd){border-right:1px solid var(--ink3)!important}
+  .gadgets{grid-template-columns:1fr}.gadgets div{border-right:0!important;border-bottom:1px solid var(--ink3)}
+  .clock .tick:nth-child(even){display:none}
+}
+@media (prefers-color-scheme: dark){ /* ================= dark mode (follows system theme) =================
  * The hero is already a blueprint; below it the print fades into a
  * night-shift drafting table instead of daylight paper. */
 @media (prefers-color-scheme: dark){
@@ -298,7 +351,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 <div class="frame" id="top">
   <header class="top">
     <a class="logo" href="#top"><b>JM</b> Jibin Mathews <i>AI·INFRA</i></a>
-    <nav><a href="#s1">01 Query</a><a href="#s4">03 Drawings</a><a href="#contact">Contact</a></nav>
+    <nav><a href="#s1">Ask me</a><a href="#s4">Projects</a><a href="#crew">How I work</a><a href="#s5">Experience</a><a href="#contact">Contact</a></nav>
   </header>
 
   <section class="hero">
@@ -312,27 +365,27 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
         <div><dt>Model traffic</dt><dd class="ai">Private</dd></div>
         <div><dt>Quarters as AI DRI</dt><dd>4</dd></div>
       </dl>
-      <div class="btns rv"><a class="b fill" href="#s4">View drawings →</a><a class="b ai" href="#s1">Query the drawings ✦</a><a class="b" href="#contact">Contact</a></div>
+      <div class="btns rv"><a class="b fill" href="#s4">See my projects →</a><a class="b ai" href="#s1">Ask about my work ✦</a><a class="b" href="#contact">Contact me</a></div>
     </div>
     <div aria-hidden="true"><svg class="dw" id="iso" viewBox="0 0 720 640"></svg></div>
   </section>
 
   <div class="tblock">
-    <div><span>Project</span>AI Platform</div>
-    <div><span>Drawn by</span>J. Mathews</div>
-    <div><span>Scale</span>1 : 30 clusters</div>
-    <div><span>Org</span>Postman</div>
-    <div><span>Classification</span><b class="ai">Private link only</b></div>
-    <div><span>Sheet</span>00 / 05</div>
+    <div><span>Focus</span>AI Platform</div>
+    <div><span>Engineer</span>J. Mathews</div>
+    <div><span>Scale</span>~30 clusters</div>
+    <div><span>Company</span>Postman</div>
+    <div><span>Model traffic</span><b class="ai">Private link only</b></div>
+    <div><span>Based in</span>Bengaluru</div>
   </div>
 </div>
 </div>
-<div class="taper" aria-hidden="true"><span>— print developing —</span></div>
+<div class="taper" aria-hidden="true"><span>— scroll —</span></div>
 <div class="paper">
 
 <main class="wrap">
   <section class="sheet" id="s1">
-    <div class="sh-head rv"><span class="sh-num ai">01</span><div><h2>Ask, and watch it attend</h2><p>Sheet 01 of 05 · answers stream token by token, and the lines show which words in your question each highlighted answer word links to · scripted, no model is called</p></div></div>
+    <div class="sh-head rv"><span class="sh-num ai">01</span><div><h2>Ask about my work</h2><p>Pick a question or type your own · answers stream word by word, and the lines show which words in your question each highlighted word relates to · pre-written, no AI model is called</p></div></div>
     <div class="attn rv"><div class="attn-in">
       <div class="prompts" id="prompts" role="group" aria-label="Suggested questions"></div>
       <div class="stage" id="stage">
@@ -347,37 +400,51 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 
 
   <section class="sheet" id="s3">
-    <div class="sh-head rv"><span class="sh-num">02</span><div><h2>Scope of work</h2><p>Sheet 02 of 05 · staff-level responsibilities</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">02</span><div><h2>What I do</h2><p>Staff-level responsibilities</p></div></div>
     <div class="pillars rv" id="pillars"></div>
   </section>
 
   <section class="sheet" id="s4">
-    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Drawings</h2><p>Sheet 03 of 05 · selected work · AI infrastructure first</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">03</span><div><h2>Projects</h2><p>Selected work · AI infrastructure first</p></div></div>
     <div class="dwgs" id="dwgs"></div>
   </section>
 
   <section class="sheet">
-    <div class="sh-head rv"><span class="sh-num">03b</span><div><h2>Under construction</h2><p>Work in progress</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">03b</span><div><h2>In progress</h2><p>What I'm working on now</p></div></div>
     <div class="now rv" id="now"></div>
   </section>
 
+  <section class="sheet" id="crew">
+    <div class="sh-head rv"><span class="sh-num ai">03c</span><div><h2>How I work</h2><p>My Claude Code pit crew · how one engineer ships like a team</p></div></div>
+    <p class="crew-pitch rv" id="crew-pitch"></p>
+    <dl class="crew-stats rv" id="crew-stats"></dl>
+    <p class="crew-h rv">// The assembly line <span>· click a station</span></p>
+    <div class="line rv" id="crew-line" role="group" aria-label="Agent personas"></div>
+    <div class="term rv" id="crew-term" aria-live="polite"></div>
+    <p class="crew-h rv">// Gadgets from the garage <span>· small apps I wrote for myself</span></p>
+    <div class="gadgets rv" id="crew-gadgets"></div>
+    <p class="crew-h rv">// A day on the clock <span>· what runs, and when</span></p>
+    <div class="clock rv" id="crew-clock"></div>
+    <p class="crew-rule rv" id="crew-rule"></p>
+  </section>
+
   <section class="sheet" id="s5">
-    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Revision history</h2><p>Sheet 04 of 05 · career</p></div></div>
-    <table class="rev rv"><thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead><tbody id="rev"></tbody></table>
+    <div class="sh-head rv"><span class="sh-num">04</span><div><h2>Experience</h2><p>Career, latest first</p></div></div>
+    <table class="rev rv"><thead><tr><th>#</th><th>When</th><th>Role</th></tr></thead><tbody id="rev"></tbody></table>
   </section>
 
   <section class="sheet">
-    <div class="sh-head rv"><span class="sh-num">05</span><div><h2>Reviewer notes</h2><p>Sheet 05 of 05 · recommendations</p></div></div>
+    <div class="sh-head rv"><span class="sh-num">05</span><div><h2>Recommendations</h2><p>From people I've worked with</p></div></div>
     <div class="notes" id="notes"></div>
   </section>
 
   <section class="contact" id="contact">
-    <p class="label rv">// Request for proposal</p>
+    <p class="label rv">// Get in touch</p>
     <h2 class="rv">Let's build <span class="g">intelligent</span> <span class="o">infra</span>.</h2>
     <div class="btns rv" id="cbtns"></div>
   </section>
 </main>
-<footer>© <span id="yr"></span> J. Mathews · Drawn by hand in HTML, CSS & JS · Not to scale</footer>
+<footer>© <span id="yr"></span> J. Mathews · Hand-built in HTML, CSS & JS</footer>
 </div>
 
 <script src="content.js"></script>
@@ -492,6 +559,9 @@ const A = [
   { q: 'Is the platform quantum-safe?', k: /quantum|pqc|ml-kem|kyber|tls|crypto|harvest|cipher/i,
     hot: ['harvest','decrypt','secrets','2030','every','hybrid','ml-kem','negotiated','enforce','signatures'],
     a: "That's the plan I'm proposing. Customers route secrets and live API traffic through the platform, and harvest-now, decrypt-later means traffic recorded today can be read once quantum computers arrive. NIST retires classical key exchange after 2030.\nThe proposal maps every TLS and IPsec handshake we operate and moves each one to hybrid ML-KEM, starting with the most exposed hops: config and version bumps first, upgrades later. Success is measured as negotiated, not configured. Then we enforce it where we own both ends. Post-quantum signatures come in a later phase." },
+  { q: 'How does he get so much done?', k: /productiv|tool|claude|automat|workflow|crew|fast|done/i,
+    hot: ['agents','architect','planner','builder','documentarian','toolsmith','hand-off','island','automated','scheduled'],
+    a: "Mostly by not doing the repetitive parts myself. I run a crew of Claude Code agents: an architect, planner, builder, documentarian, PM and toolsmith, each with a scoped job and a hand-off to the next.\nOn top of that sit small tools I wrote for myself, like Claude Island, which shows every running session around the MacBook notch. After every task the rule is the same: could this be automated? The How I work section has the full setup." },
   { q: "What's rolling out now?", k: /now|current|today|working|next/i,
     hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','post-quantum','proposal','piloting','starting','flight','next'],
     a: P.now.map(n => `${n.t} (${n.stage.toLowerCase()}): ${n.d}`).join('\n') },
@@ -569,14 +639,49 @@ $('#ask').addEventListener('submit', e => {
 $('#pillars').innerHTML = P.pillars.map((p,i)=>`<article><span class="id">§3.${i+1}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></article>`).join('');
 const work = [...P.work].sort((a,b)=>(b.tags.includes('ai'))-(a.tags.includes('ai')));
 $('#dwgs').innerHTML = work.map((w,i)=>{ const ai = w.tags.includes('ai'); return `<article class="dwg rv ${ai?'ai':''} ${i===0?'wide':''}">
-  <div class="bar"><span>DWG-${String(i+1).padStart(3,'0')}${ai?'<em>AI</em>':''}</span><b>${esc(w.role)}</b></div>
+  <div class="bar"><span>Project ${String(i+1).padStart(2,'0')}${ai?'<em>AI</em>':''}</span><b>${esc(w.role)}</b></div>
   <div class="body"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p><ul>${w.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
   <div class="foot">${w.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div></article>`; }).join('');
 $('#now').innerHTML = P.now.map(n=>`<div><span class="st">▲ ${esc(n.stage)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p><div class="gauge"><i style="width:${n.p*100}%"></i></div></div>`).join('');
 const J = P.journey;
-$('#rev').innerHTML = J.map((j,i)=>`<tr><td>${String.fromCharCode(65+J.length-1-i)}</td><td>${esc(j.when)}</td><td><b>${esc(j.t)} — ${esc(j.org)}</b><span>${esc(j.d)}${j.link?` <a href="${j.link}" target="_blank" rel="noopener">Read about Matrix ↗</a>`:''}</span></td></tr>`).join('');
+$('#rev').innerHTML = J.map((j,i)=>`<tr><td>${String(J.length-i).padStart(2,'0')}</td><td>${esc(j.when)}</td><td><b>${esc(j.t)} — ${esc(j.org)}</b><span>${esc(j.d)}${j.link?` <a href="${j.link}" target="_blank" rel="noopener">Read about Matrix ↗</a>`:''}</span></td></tr>`).join('');
 $('#notes').innerHTML = P.quotes.map((q,i)=>`<figure class="rv" data-n="NOTE ${i+1}"><blockquote>“${esc(q.q)}”</blockquote><figcaption><b>${esc(q.who)}</b> · ${esc(q.ctx)}</figcaption></figure>`).join('');
 $('#cbtns').innerHTML = `<a class="b fill" href="mailto:${P.links.email}">${esc(P.links.email)}</a>` + ['linkedin','github','medium'].map(k=>`<a class="b" href="${P.links[k]}" target="_blank" rel="noopener">${k}</a>`).join('');
+/* ---- 03c · pit crew ---- */
+const C = P.crew;
+$('#crew-pitch').textContent = C.pitch;
+$('#crew-stats').innerHTML = C.stats.map(s=>`<div><dt>${esc(s.k)}</dt><dd>${esc(s.v)}</dd></div>`).join('');
+$('#crew-line').innerHTML = C.agents.map(a=>`<button type="button" data-id="${a.id}" class="${a.side?'side':''}"><b>${esc(a.cmd)}</b><span>${esc(a.t)}</span></button>`).join('');
+const term = $('#crew-term'); let tRun = 0;
+async function crewSay(a){
+  const my = ++tRun, nx = C.agents.find(x=>x.id===a.next);
+  document.querySelectorAll('#crew-line button').forEach(b=>{ b.classList.toggle('on', b.dataset.id===a.id); b.classList.toggle('lit', !!nx && b.dataset.id===nx.id); });
+  const tail = nx ? `→ handing off to ${nx.cmd}` : a.side ? '→ back to whoever was blocked' : '→ done. tickets moved, nothing left hanging';
+  term.innerHTML = `<span class="p">jibin@mbp</span> <span class="m">$</span> <span class="c">claude ${esc(a.cmd)}</span><br><span id="ct"></span><span class="cur"></span>`;
+  const out = term.querySelector('#ct'), txt = a.d + '\n' + tail;
+  for (let i=0;i<txt.length;i++){
+    if (my!==tRun) return;
+    out.insertAdjacentHTML('beforeend', txt[i]==='\n' ? '<br><span class="m"></span>' : esc(txt[i]));
+    if (!reduced && i%2===0) await new Promise(r=>setTimeout(r,12));
+  }
+}
+$('#crew-line').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) crewSay(C.agents.find(a=>a.id===b.dataset.id)); });
+term.innerHTML = `<span class="p">jibin@mbp</span> <span class="m">$</span> <span class="m">pick a station above to see who does what…</span> <span class="cur"></span>`;
+$('#crew-gadgets').innerHTML = C.gadgets.map(g=>`<div><span class="k">${esc(g.k)}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div>`).join('');
+const pct = h => (h/24*100).toFixed(2)+'%';
+const nowH = (()=>{ const d=new Date(); return d.getHours()+d.getMinutes()/60; })();
+$('#crew-clock').innerHTML = `<div class="cap" id="crew-cap">// hover a dot</div><div class="axis">`
+  + [0,3,6,9,12,15,18,21,24].map(h=>`<span class="tick" style="left:${pct(h)}">${String(h).padStart(2,'0')}:00</span>`).join('')
+  + C.clock.map((c,i)=>`<button type="button" class="ev" data-i="${i}" style="left:${pct(c.h)}" aria-label="${esc(c.t)}: ${esc(c.d)}"></button>`).join('')
+  + `<span class="here" style="left:${pct(nowH)}" title="your local time"></span></div>`;
+const cap = $('#crew-cap');
+const showEv = b => { const c=C.clock[b.dataset.i], hh=Math.floor(c.h), mm=Math.round((c.h-hh)*60);
+  document.querySelectorAll('#crew-clock .ev').forEach(x=>x.classList.toggle('on',x===b));
+  cap.innerHTML = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')} · <b>${esc(c.t)}</b> · ${esc(c.d)}`; };
+$('#crew-clock').addEventListener('pointerover', e=>{ const b=e.target.closest('.ev'); if(b) showEv(b); });
+$('#crew-clock').addEventListener('focusin', e=>{ const b=e.target.closest('.ev'); if(b) showEv(b); });
+$('#crew-clock').addEventListener('click', e=>{ const b=e.target.closest('.ev'); if(b) showEv(b); });
+$('#crew-rule').textContent = C.rule;
 $('#yr').textContent = new Date().getFullYear();
 
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});

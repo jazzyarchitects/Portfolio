@@ -108,7 +108,14 @@ window.PORTFOLIO = {
         "Phased plan: discover, edges, mesh, runtimes, data plane, enforce",
         "Success = negotiated, not configured: measured per hop",
       ],
-      stack: ["X25519MLKEM768", "TLS 1.3", "IKEv2", "Istio", "ALB/NLB", "ML-DSA (later)"],
+      stack: [
+        "X25519MLKEM768",
+        "TLS 1.3",
+        "IKEv2",
+        "Istio",
+        "ALB/NLB",
+        "ML-DSA (later)",
+      ],
     },
     {
       id: "gateway",
@@ -184,16 +191,22 @@ window.PORTFOLIO = {
   ],
   journey: [
     {
-      when: "2022 — now",
+      when: "Apr 2024 — now",
+      t: "Senior Engineer, Cloud Platform",
+      org: "Postman",
+      d: "Back to hands-on engineering by choice after two years in management. I run and evolve the multi-cluster EKS platform (Terraform, Terragrunt, Argo CD), build self-serve deployment tooling, turned risky credential rotation into a self-serve procedure, drive supply-chain vulnerability fixes across many repos, and build AI-assisted tooling for repeatable platform work.",
+    },
+    {
+      when: "2022 — 2024",
       t: "Engineering Manager, Cloud Platform",
       org: "Postman",
-      d: "Lead a six-person platform team and stay hands-on: the cloud9 Kubernetes platform, multi-cloud private-cloud delivery, and Agent Mode's AI infrastructure.",
+      d: "Led a team of six engineers owning the compute platform, the Kubernetes fleet and internal developer tooling. Cut deployment time for every service by 93%, brought Kubernetes onboarding down from 3 days to 15 minutes, migrated the Akita acquisition's infrastructure into Postman, and got legacy deployments to a 96% success rate ahead of the Postman v10 launch.",
     },
     {
       when: "2021 — 2022",
       t: "Technical Lead, Server Foundation",
       org: "Postman",
-      d: "Built shared infrastructure for service teams, including Matrix, Postman's internal tool for working with microservices.",
+      d: "Built shared infrastructure for service teams, including Matrix, Postman's internal tool for working with microservices, which became the standard way to test and debug services. Added a secondary APM that cut New Relic ingestion costs by about 25%.",
       link: "https://blog.postman.com/matrix-postman-internal-tool-microservices/",
     },
     {
@@ -226,6 +239,12 @@ window.PORTFOLIO = {
       org: "IIT (ISM) Dhanbad",
       d: "",
     },
+    {
+      when: "2015",
+      t: "Mobile Application Developer",
+      org: "Scribbler Notebooks",
+      d: "Built the company's Android app end to end, with a Node.js and MongoDB backend.",
+    },
   ],
   quotes: [
     {
@@ -244,6 +263,92 @@ window.PORTFOLIO = {
       ctx: "CTO at CoverSure, managed Jibin at RentoMojo",
     },
   ],
+  // "How I work" section: how I multiply myself with Claude Code.
+  // Counts come from ~/.claude (commands and session transcripts).
+  crew: {
+    pitch:
+      "I don't scale by working longer. I scale by teaching Claude Code the boring parts, then giving each part a name, a job description and a hand-off.",
+    stats: [
+      { k: "Agent personas", v: "6" },
+      { k: "Gadgets built", v: "4" },
+      { k: "Sessions run", v: "500+" },
+      { k: "Repos touched", v: "70+" },
+      { k: "Busiest hour", v: "22:00" },
+    ],
+    agents: [
+      {
+        id: "architect",
+        cmd: "/architect",
+        t: "The Architect",
+        d: "Weighs the design, the tradeoffs and the security posture before a line of code exists. Holds the whole repo map in its head.",
+        next: "planner",
+      },
+      {
+        id: "planner",
+        cmd: "/planner",
+        t: "The Planner",
+        d: "Breaks direction into phased tasks and files the Jira tickets, so the work is sequenced before anyone starts typing.",
+        next: "builder",
+      },
+      {
+        id: "builder",
+        cmd: "/builder",
+        t: "The Builder",
+        d: "Implements one task in one repo, on a fresh feature branch, with a deliberately small context window.",
+        next: "documentarian",
+      },
+      {
+        id: "documentarian",
+        cmd: "/documentarian",
+        t: "The Documentarian",
+        d: "Turns what was just built into runbooks and decision records, and flags gaps back to the Builder.",
+        next: "pm",
+      },
+      {
+        id: "pm",
+        cmd: "/pm",
+        t: "The PM",
+        d: "Reads the whole ticket graph, works out where each ticket really is, checks with me, then moves them bottom-up.",
+        next: null,
+      },
+      {
+        id: "toolsmith",
+        cmd: "/toolsmith",
+        t: "The Toolsmith",
+        d: "Floats between the others. When any agent gets blocked by missing tooling, the Toolsmith builds it and hands control back.",
+        next: null,
+        side: true,
+      },
+    ],
+    gadgets: [
+      {
+        t: "Claude Island",
+        k: "macOS · Swift",
+        d: "A Dynamic-Island pill around the MacBook notch. It spins while sessions work, and expands to list every live session and its last reply.",
+      },
+      {
+        t: "Declutter",
+        k: "macOS · Swift",
+        d: "A tiny menu-bar manager that hides icons by stretching a divider to 10,000 points wide. Crude. Works.",
+      },
+      {
+        t: "Slack Link Preview",
+        k: "Chrome extension",
+        d: "Hover a link in Slack to see a card for the PR, issue, commit or Jira ticket without leaving the thread.",
+      },
+      {
+        t: "SingleLogin",
+        k: "Shell",
+        d: "Sign in to SSO once each morning and it opens and signs in to every app behind it, then tidies the tabs it opened. Stores no passwords.",
+      },
+    ],
+    clock: [
+      { h: 9, t: "SingleLogin", d: "every app signed in before coffee" },
+      { h: 14, t: "Agent crew", d: "peak hour #1: design and build" },
+      { h: 22, t: "Agent crew", d: "peak hour #2: the 10pm shift" },
+    ],
+    rule: "After every task, Claude has to ask: could this be automated? If it took more than three tool calls or follows a fixed sequence, it gets a name, a trigger phrase and a time-saved estimate.",
+  },
   links: {
     email: "jibinmathews7@gmail.com",
     linkedin: "https://in.linkedin.com/in/jibinmathews7",
