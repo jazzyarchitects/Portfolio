@@ -252,15 +252,13 @@ window.PORTFOLIO = {
     },
   ],
   // Sheet 03c: how I multiply myself with Claude Code.
-  // Counts come from ~/.claude (commands, skills, session transcripts).
-  // "saves" figures are rough per-run estimates: tune them freely.
+  // Counts come from ~/.claude (commands and session transcripts).
   crew: {
     pitch:
       "I don't scale by working longer. I scale by teaching Claude Code the boring parts, then giving each part a name, a job description and a hand-off.",
     stats: [
       { k: "Agent personas", v: "6" },
-      { k: "Hand-built skills", v: "10" },
-      { k: "Plugins wired in", v: "5" },
+      { k: "Gadgets built", v: "4" },
       { k: "Sessions run", v: "500+" },
       { k: "Repos touched", v: "70+" },
       { k: "Busiest hour", v: "22:00" },
@@ -310,62 +308,6 @@ window.PORTFOLIO = {
         side: true,
       },
     ],
-    skills: [
-      {
-        cmd: "/shift-handoff-fast",
-        d: "End-of-shift handoff for the next timezone. Four sub-agents comb chat, tickets, every repo and incidents in parallel, and each verifies its own findings.",
-        trigger: '"what does the next shift need to know?"',
-        saves: "~45 min",
-      },
-      {
-        cmd: "/challenger",
-        d: "A second agent that argues with my designs, armed with our real incident history.",
-        trigger: '"how should we build…"',
-        saves: "1 bad design",
-      },
-      {
-        cmd: "/cloud9-module-change",
-        d: "The four-step ritual for a Terraform module change: module, Terragrunt, CIDR collision check, docs bump. Nobody forgets the docs.",
-        trigger: '"propagate this change"',
-        saves: "~30 min",
-      },
-      {
-        cmd: "/k8s-auth",
-        d: "Works out which of ~30 clusters a problem lives on and signs in before any kubectl runs.",
-        trigger: '"debug this on beta"',
-        saves: "~5 min, many times a day",
-      },
-      {
-        cmd: "/parcels-v2-secret-refs",
-        d: "Rotates a credential across every consuming service: one sub-agent per file, then validate, commit and open a draft PR.",
-        trigger: '"add the V2 secret refs"',
-        saves: "~2 hours",
-      },
-      {
-        cmd: "/audit-v2-rotation",
-        d: "The other half: checks a rotation PR file by file and posts the review.",
-        trigger: '"audit the rotation in PR…"',
-        saves: "~40 min",
-      },
-      {
-        cmd: "/howto-sync",
-        d: "Mines the help channel for repeated questions and keeps the team's How-To page current.",
-        trigger: "runs itself",
-        saves: "a doc nobody writes",
-      },
-      {
-        cmd: "/howto-coverage-report",
-        d: "Sorts recent questions into: already documented, needs a page, needs a human.",
-        trigger: "every 3 days",
-        saves: "~1 hour",
-      },
-      {
-        cmd: "/graphify",
-        d: "Turns any folder into a knowledge graph I can ask questions of.",
-        trigger: '"/graphify"',
-        saves: "a day of reading",
-      },
-    ],
     gadgets: [
       {
         t: "Claude Island",
@@ -390,25 +332,10 @@ window.PORTFOLIO = {
     ],
     clock: [
       { h: 9, t: "SingleLogin", d: "every app signed in before coffee" },
-      {
-        h: 11,
-        t: "/howto-sync",
-        d: "weekdays: docs catch up with the questions",
-      },
-      {
-        h: 11.75,
-        t: "/howto-coverage-report",
-        d: "every 3 days: what docs are missing",
-      },
       { h: 14, t: "Agent crew", d: "peak hour #1: design and build" },
-      {
-        h: 19,
-        t: "/shift-handoff-fast",
-        d: "the next timezone gets a verified handoff",
-      },
       { h: 22, t: "Agent crew", d: "peak hour #2: the 10pm shift" },
     ],
-    rule: "After every task, Claude has to ask: could this be a skill? If it took more than three tool calls or follows a fixed sequence, it gets a trigger phrase, a name and a time-saved estimate.",
+    rule: "After every task, Claude has to ask: could this be automated? If it took more than three tool calls or follows a fixed sequence, it gets a name, a trigger phrase and a time-saved estimate.",
   },
   links: {
     email: "jibinmathews7@gmail.com",

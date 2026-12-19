@@ -270,7 +270,7 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 
 /* ---------- 03c · pit crew ---------- */
 .crew-pitch{font-size:19px;color:var(--ink2);max-width:760px;margin-bottom:30px}
-.crew-stats{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--ink3);background:var(--card);margin-bottom:42px}
+.crew-stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink3);background:var(--card);margin-bottom:42px}
 .crew-stats div{padding:14px 18px;border-right:1px solid var(--ink3)}.crew-stats div:last-child{border:0}
 .crew-stats dt{font:10.5px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
 .crew-stats dd{margin:2px 0 0;font:600 26px var(--mono);color:var(--ai)}
@@ -292,13 +292,6 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 .term .p{color:#ffd166}.term .c{color:#9ff3ff}.term .m{color:rgba(214,228,255,.5)}
 .term .cur{display:inline-block;width:8px;height:15px;background:#9ff3ff;vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.belt{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:48px}
-.tool{border:1.5px solid var(--ink);background:var(--card);padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s;position:relative}
-.tool:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:6px 6px 0 var(--hi)}
-.tool code{font:600 14px var(--mono);color:var(--ai2);overflow-wrap:anywhere}
-.tool p{font-size:15px;color:var(--ink2);flex:1}
-.tool .tr{font:11.5px var(--mono);color:var(--ink3)}
-.tool .sv{position:absolute;top:-10px;right:12px;font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--hi);color:#fff;padding:2px 8px;transform:rotate(2deg)}
 .gadgets{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink3);background:var(--card);margin-bottom:48px}
 .gadgets div{padding:20px;border-right:1px solid var(--ink3)}.gadgets div:last-child{border:0}
 .gadgets .k{font:11px var(--mono);color:var(--hi);text-transform:uppercase}
@@ -318,18 +311,16 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
 .crew-rule::before{content:"HOUSE RULE";position:absolute;top:-10px;left:14px;background:var(--paper);padding:0 8px;font:11px var(--mono);color:var(--hi)}
 @media(max-width:980px){
   .crew-stats{grid-template-columns:repeat(3,1fr)}.crew-stats div:nth-child(3){border-right:0}.crew-stats div:nth-child(-n+3){border-bottom:1px solid var(--ink3)}
-  .belt{grid-template-columns:1fr 1fr}
-  .gadgets{grid-template-columns:1fr 1fr}.gadgets div:nth-child(2){border-right:0}.gadgets div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
+    .gadgets{grid-template-columns:1fr 1fr}.gadgets div:nth-child(2){border-right:0}.gadgets div:nth-child(-n+2){border-bottom:1px solid var(--ink3)}
   .line{flex-direction:column;gap:22px}.line button{flex:none}.line button+button,.line button.side{margin-left:0}
   .line button+button::before{content:"↓";left:50%;top:-20px;translate:-50% 0}.line button.side{flex:auto;margin-top:0}
 }
 @media(max-width:640px){
   .crew-stats{grid-template-columns:1fr 1fr}.crew-stats div{border-right:0!important;border-bottom:1px solid var(--ink3)}.crew-stats div:nth-child(odd){border-right:1px solid var(--ink3)!important}
-  .belt,.gadgets{grid-template-columns:1fr}.gadgets div{border-right:0!important;border-bottom:1px solid var(--ink3)}
+  .gadgets{grid-template-columns:1fr}.gadgets div{border-right:0!important;border-bottom:1px solid var(--ink3)}
   .clock .tick:nth-child(even){display:none}
 }
-@media (prefers-color-scheme: dark){ .tool .sv{color:#0a0f19} .term{background:#060a12} }
-/* ================= dark mode (follows system theme) =================
+@media (prefers-color-scheme: dark){ /* ================= dark mode (follows system theme) =================
  * The hero is already a blueprint; below it the print fades into a
  * night-shift drafting table instead of daylight paper. */
 @media (prefers-color-scheme: dark){
@@ -430,8 +421,6 @@ footer{font:11px var(--mono);color:var(--ink3);text-align:center;padding:0 0 30p
     <p class="crew-h rv">// The assembly line <span>· click a station</span></p>
     <div class="line rv" id="crew-line" role="group" aria-label="Agent personas"></div>
     <div class="term rv" id="crew-term" aria-live="polite"></div>
-    <p class="crew-h rv">// Tools on the belt <span>· custom skills, each with a trigger phrase</span></p>
-    <div class="belt" id="crew-belt"></div>
     <p class="crew-h rv">// Gadgets from the garage <span>· small apps I wrote for myself</span></p>
     <div class="gadgets rv" id="crew-gadgets"></div>
     <p class="crew-h rv">// A day on the clock <span>· what runs, and when</span></p>
@@ -570,9 +559,9 @@ const A = [
   { q: 'Is the platform quantum-safe?', k: /quantum|pqc|ml-kem|kyber|tls|crypto|harvest|cipher/i,
     hot: ['harvest','decrypt','secrets','2030','every','hybrid','ml-kem','negotiated','enforce','signatures'],
     a: "That's the plan I'm proposing. Customers route secrets and live API traffic through the platform, and harvest-now, decrypt-later means traffic recorded today can be read once quantum computers arrive. NIST retires classical key exchange after 2030.\nThe proposal maps every TLS and IPsec handshake we operate and moves each one to hybrid ML-KEM, starting with the most exposed hops: config and version bumps first, upgrades later. Success is measured as negotiated, not configured. Then we enforce it where we own both ends. Post-quantum signatures come in a later phase." },
-  { q: 'How does he get so much done?', k: /productiv|tool|skill|claude|automat|workflow|crew|fast|done/i,
-    hot: ['agents','architect','planner','builder','skills','handoff','challenger','automate','island','skill','scheduled'],
-    a: "Mostly by not doing the repetitive parts myself. I run a crew of Claude Code agents: an architect, planner, builder, documentarian, PM and toolsmith, each with a scoped job and a hand-off to the next.\nOn top of that sit custom skills for the jobs that keep coming back: verified shift handoffs, a challenger that argues with my designs, credential rotation across every service, and docs that update themselves on a schedule. After every task the rule is the same: could this be a skill? Sheet 03c has the whole pit crew." },
+  { q: 'How does he get so much done?', k: /productiv|tool|claude|automat|workflow|crew|fast|done/i,
+    hot: ['agents','architect','planner','builder','documentarian','toolsmith','hand-off','island','automated','scheduled'],
+    a: "Mostly by not doing the repetitive parts myself. I run a crew of Claude Code agents: an architect, planner, builder, documentarian, PM and toolsmith, each with a scoped job and a hand-off to the next.\nOn top of that sit small tools I wrote for myself, like Claude Island, which shows every running session around the MacBook notch. After every task the rule is the same: could this be automated? Sheet 03c has the whole pit crew." },
   { q: "What's rolling out now?", k: /now|current|today|working|next/i,
     hot: ['blue/green','versioned','temporal','nexus','kafka','privatelink','post-quantum','proposal','piloting','starting','flight','next'],
     a: P.now.map(n => `${n.t} (${n.stage.toLowerCase()}): ${n.d}`).join('\n') },
@@ -678,7 +667,6 @@ async function crewSay(a){
 }
 $('#crew-line').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) crewSay(C.agents.find(a=>a.id===b.dataset.id)); });
 term.innerHTML = `<span class="p">jibin@mbp</span> <span class="m">$</span> <span class="m">pick a station above to see who does what…</span> <span class="cur"></span>`;
-$('#crew-belt').innerHTML = C.skills.map(k=>`<article class="tool rv"><span class="sv">saves ${esc(k.saves)}</span><code>${esc(k.cmd)}</code><p>${esc(k.d)}</p><span class="tr">trigger · ${esc(k.trigger)}</span></article>`).join('');
 $('#crew-gadgets').innerHTML = C.gadgets.map(g=>`<div><span class="k">${esc(g.k)}</span><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p></div>`).join('');
 const pct = h => (h/24*100).toFixed(2)+'%';
 const nowH = (()=>{ const d=new Date(); return d.getHours()+d.getMinutes()/60; })();
